@@ -21,18 +21,17 @@ package de.tadris.fitness.ui.dashboard
 
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.material3.CardDefaults
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -46,7 +45,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -55,8 +53,8 @@ import de.tadris.fitness.R
 import de.tadris.fitness.data.Workout
 import de.tadris.fitness.data.WorkoutType
 import de.tadris.fitness.data.WorkoutTypeManager
+import de.tadris.fitness.ui.components.StatPill
 import de.tadris.fitness.ui.theme.FitoTrackTheme
-import de.tadris.fitness.ui.theme.spacing
 import de.tadris.fitness.util.Icon
 import java.util.Date
 
@@ -88,63 +86,46 @@ internal fun WorkoutListItem(
         else -> instance.distanceUnitUtils.getDistance(workout.distance.toInt())
     }
     val durationText = instance.distanceUnitUtils.getHourMinuteTime(workout.activeDuration)
+    val title = workout.programName ?: displayWorkoutType.title
 
     Card(
         modifier = Modifier
             .fillMaxWidth()
             .clip(CardDefaults.shape)
             .combinedClickable(onClick = onClick, onLongClick = onLongClick),
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+        ),
     ) {
         Row(
-            modifier = Modifier.padding(MaterialTheme.spacing.defaultFull),
+            modifier = Modifier.padding(14.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             WorkoutListIcon(displayWorkoutType)
-            Spacer(modifier = Modifier.width(MaterialTheme.spacing.defaultFull))
+            Spacer(modifier = Modifier.width(12.dp))
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = dateText,
-                    style = MaterialTheme.typography.titleSmall,
+                    text = title,
+                    style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
                 )
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Text(
-                        text = displayWorkoutType.title,
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                    val comment = displayComment
-                    if (comment != null) {
-                        Spacer(Modifier.padding(MaterialTheme.spacing.defaultFull))
-                        Text(
-                            text = comment,
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            textAlign = TextAlign.Right,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                        )
-                    }
-                }
-                Spacer(modifier = Modifier.height(MaterialTheme.spacing.defaultHalf))
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                ) {
-                    Text(
-                        text = distanceText,
-                        style = MaterialTheme.typography.headlineSmall,
-                        fontWeight = FontWeight.Bold,
-                    )
-                    Text(
+                Text(
+                    text = if (displayComment != null) "$dateText · $displayComment" else dateText,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                Spacer(modifier = Modifier.padding(top = 6.dp))
+                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    StatPill(
                         text = durationText,
-                        style = MaterialTheme.typography.headlineSmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        painter = painterResource(R.drawable.outline_timer_24),
                     )
+                    StatPill(text = distanceText)
                 }
             }
         }
@@ -154,7 +135,7 @@ internal fun WorkoutListItem(
 @Composable
 private fun WorkoutListIcon(workoutType: WorkoutType) {
     Surface(
-        modifier = Modifier.size(48.dp),
+        modifier = Modifier.size(44.dp),
         shape = CircleShape,
         color = Color(workoutType.color),
     ) {
@@ -163,7 +144,7 @@ private fun WorkoutListIcon(workoutType: WorkoutType) {
                 painter = painterResource(Icon.getIcon(workoutType.icon)),
                 contentDescription = workoutType.title,
                 tint = Color.White,
-                modifier = Modifier.size(28.dp),
+                modifier = Modifier.size(24.dp),
             )
         }
     }

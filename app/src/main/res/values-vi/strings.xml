@@ -26,4 +26,23 @@
     <string name="error">Lỗi</string>
     <string name="initialising">Đang Khởi Tạo</string>
     <string name="app_name">BuildCo Tea</string>
+    <!-- Bảng điều khiển BuildCo Tea -->
+    <string name="dashboard_greeting_morning">Chào buổi sáng</string>
+    <string name="dashboard_greeting_afternoon">Chào buổi chiều</string>
+    <string name="dashboard_greeting_evening">Chào buổi tối</string>
+    <string name="dashboard_this_week">Tuần này</string>
+    <string name="dashboard_active_minutes">phút vận động</string>
+    <string name="dashboard_weekly_goal">Mục tiêu tuần %1$d phút</string>
+    <string name="dashboard_workouts_count">Buổi tập</string>
+    <string name="dashboard_distance">Quãng đường</string>
+    <string name="dashboard_energy">Năng lượng</string>
+    <string name="dashboard_streak">Chuỗi %1$d ngày</string>
+    <string name="dashboard_history">Lịch sử</string>
+    <string name="dashboard_quick_record">Ghi</string>
+    <string name="dashboard_quick_programs">Lịch tập</string>
+    <string name="dashboard_quick_add">Thêm</string>
+    <string name="dashboard_quick_import">Nhập</string>
+    <string name="dashboard_empty_title">Hành trình của bạn bắt đầu từ đây</string>
+    <string name="dashboard_empty_message">Ghi lại buổi tập đầu tiên, thống kê tuần, chuỗi ngày và lịch sử sẽ hiện ở đây.</string>
+    <string name="dashboard_empty_action">Bắt đầu ghi</string>
 </resources>

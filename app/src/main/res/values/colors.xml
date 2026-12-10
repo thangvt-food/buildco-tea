@@ -18,9 +18,9 @@
   -->
 
 <resources>
-    <color name="colorPrimary">#FB8C00</color>
+    <color name="colorPrimary">#37652D</color>
     <color name="colorBrandOrange">#FFA228</color>
-    <color name="colorPrimaryDark">#EF6C00</color>
+    <color name="colorPrimaryDark">#254E1C</color>
     <color name="colorPrimaryDebug">#005DD7</color>
 
     <color name="colorPrimaryRunning">#43A047</color>
@@ -32,7 +32,7 @@
     <color name="colorPrimarySkating">#D6CC00</color>
     <color name="colorPrimaryDarkSkating">#9E9600</color>
 
-    <color name="colorAccent">#4CAF50</color>
+    <color name="colorAccent">#905A33</color>
 
     <color name="colorPrimaryHiking">#009688</color>
     <color name="colorPrimaryDarkHiking">#007267</color>

@@ -1145,4 +1145,23 @@
     <string name="nutritionTextTooLong">Shorten the highlighted text</string>
     <string name="close">Close</string>
     <string name="fitness_profile_default_name">User</string>
+    <!-- BuildCo Tea dashboard -->
+    <string name="dashboard_greeting_morning">Good morning</string>
+    <string name="dashboard_greeting_afternoon">Good afternoon</string>
+    <string name="dashboard_greeting_evening">Good evening</string>
+    <string name="dashboard_this_week">This week</string>
+    <string name="dashboard_active_minutes">active minutes</string>
+    <string name="dashboard_weekly_goal">Weekly goal %1$d min</string>
+    <string name="dashboard_workouts_count">Workouts</string>
+    <string name="dashboard_distance">Distance</string>
+    <string name="dashboard_energy">Energy</string>
+    <string name="dashboard_streak">%1$d-day streak</string>
+    <string name="dashboard_history">History</string>
+    <string name="dashboard_quick_record">Record</string>
+    <string name="dashboard_quick_programs">Programs</string>
+    <string name="dashboard_quick_add">Add workout</string>
+    <string name="dashboard_quick_import">Import</string>
+    <string name="dashboard_empty_title">Your training starts here</string>
+    <string name="dashboard_empty_message">Record your first workout and your weekly activity, streak and history will show up here.</string>
+    <string name="dashboard_empty_action">Start recording</string>
 </resources>
