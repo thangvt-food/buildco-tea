@@ -18,7 +18,7 @@
   ~     You should have received a copy of the GNU General Public License
   ~     along with this program.  If not, see <http://www.gnu.org/licenses/>.
   --><resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-    <string name="app_name">FitRegimen</string>
+    <string name="app_name">BuildCo Tea</string>
     <string name="stop">Stop</string>
     <string name="delete">Delete</string>
     <string name="exporting">Exporting</string>
@@ -377,26 +377,26 @@
     <string name="aboutPrivacyPolicy">Privacy Policy</string>
     <string name="aboutVersionValue">Version %1$s</string>
     <string name="aboutFitRegimenSummary">A local fitness and guided-workout app based on the open-source FitoTrack project.</string>
-    <string name="aboutAppLogoDescription">FitRegimen app icon</string>
+    <string name="aboutAppLogoDescription">BuildCo Tea app icon</string>
     <string name="aboutPrivacyPolicySummary">How the app stores, uses, and shares data</string>
     <string name="aboutContact">Contact</string>
-    <string name="aboutSendFeedbackSummary">Email %1$s with the subject “FitRegimen Feedback”</string>
-    <string name="aboutReportBugSummary">Email %1$s with the subject “FitRegimen Bug report”</string>
-    <string name="fitRegimenAuthorRole">Developer and maintainer of FitRegimen</string>
+    <string name="aboutSendFeedbackSummary">Email %1$s with the subject “BuildCo Tea Feedback”</string>
+    <string name="aboutReportBugSummary">Email %1$s with the subject “BuildCo Tea Bug report”</string>
+    <string name="fitRegimenAuthorRole">Developer and maintainer of BuildCo Tea</string>
     <string name="fitoTrackAuthorRole">Author of the original FitoTrack project</string>
     <string name="aboutUpstreamTitle">FitoTrack origin and attribution</string>
     <string name="aboutUpstreamSource">Original FitoTrack source</string>
-    <string name="aboutUpstreamSourceSummary">Upstream project on Codeberg, maintained separately from FitRegimen</string>
+    <string name="aboutUpstreamSourceSummary">Upstream project on Codeberg, maintained separately from BuildCo Tea</string>
     <string name="aboutNoticesSummary">FitoTrack NOTICE and third-party attributions</string>
     <string name="aboutHelpTranslatingSummary">Upstream FitoTrack translation project on Weblate</string>
     <string name="aboutCannotOpenLink">No app is available to open this link.</string>
     <string name="aboutNoEmailApp">No email app is available.</string>
 
-    <string name="privacyPolicyIntro">FitRegimen is designed primarily as a local, offline app and does not require a FitRegimen account. Optional network features are described below.</string>
+    <string name="privacyPolicyIntro">BuildCo Tea is designed primarily as a local, offline app and does not require a BuildCo Tea account. Optional network features are described below.</string>
     <string name="privacyPolicyLocalTitle">Data stored by the app</string>
-    <string name="privacyPolicyLocalBody">Profiles, body measurements, workout plans, workout history, recorded routes, heart-rate and activity data, backups, and exercise media are stored on your device or in a location you choose. The FitRegimen developer does not operate an app backend that automatically receives this data. If Android system backup is enabled, the operating system may also include app data in a device or account backup controlled by the OS provider, not the FitRegimen developer.</string>
+    <string name="privacyPolicyLocalBody">Profiles, body measurements, workout plans, workout history, recorded routes, heart-rate and activity data, backups, and exercise media are stored on your device or in a location you choose. The BuildCo Tea developer does not operate an app backend that automatically receives this data. If Android system backup is enabled, the operating system may also include app data in a device or account backup controlled by the OS provider, not the BuildCo Tea developer.</string>
     <string name="privacyPolicyCollectionTitle">Developer data collection</string>
-    <string name="privacyPolicyCollectionBody">FitRegimen contains no advertising or analytics SDK. The app does not automatically send personal, fitness, or location data to the FitRegimen developer.</string>
+    <string name="privacyPolicyCollectionBody">BuildCo Tea contains no advertising or analytics SDK. The app does not automatically send personal, fitness, or location data to the BuildCo Tea developer.</string>
     <string name="privacyPolicyPermissionsTitle">Permissions</string>
     <string name="privacyPolicyPermissionsBody">Location, physical activity, Bluetooth, notifications, foreground service, wake lock, vibration, network, and legacy storage access support features such as workout recording, sensors, maps, media playback, exports, and background operation. Android controls the runtime permissions you grant, and you can revoke them in system settings.</string>
     <string name="privacyPolicyNetworkTitle">Network and external services</string>
@@ -404,7 +404,7 @@
     <string name="privacyPolicySharingTitle">Sharing, files, and backups</string>
     <string name="privacyPolicySharingBody">Sharing or export happens when you choose it or configure an export target. App-created backups and exercise media remain in local or user-selected storage until you share or export them. After data is sent or shared, the recipient or external provider controls its copy.</string>
     <string name="privacyPolicyAiTitle">AI prompts</string>
-    <string name="privacyPolicyAiBody">FitRegimen does not contact an AI service or send data automatically: prompts are created on your device. If you include profiles, goals, preferences, restrictions, or a selected training program, those details can appear in the prompt. They leave the app only when you copy or share the prompt with a service you choose; that service’s privacy policy then applies. The prompt asks the service to use personal details only for calculations and not reproduce them in the finished file, but FitRegimen cannot guarantee how a third-party service behaves. Review the selected data before sending.</string>
+    <string name="privacyPolicyAiBody">BuildCo Tea does not contact an AI service or send data automatically: prompts are created on your device. If you include profiles, goals, preferences, restrictions, or a selected training program, those details can appear in the prompt. They leave the app only when you copy or share the prompt with a service you choose; that service’s privacy policy then applies. The prompt asks the service to use personal details only for calculations and not reproduce them in the finished file, but BuildCo Tea cannot guarantee how a third-party service behaves. Review the selected data before sending.</string>
     <string name="privacyPolicyControlTitle">Your control</string>
     <string name="privacyPolicyControlBody">You can edit or delete app records and profiles, remove files from chosen storage, revoke system permissions, or clear the app’s data. Clearing local data cannot recall copies that were already exported or shared.</string>
     <string name="editDisplayedInformation">Edit displayed information</string>
@@ -649,7 +649,7 @@
     <string name="bright_night">Bright Night</string>
     <string name="mondriaan">Mondriaan</string>
     <string name="pref_use_system_colors">Wallpaper colors (Material You)</string>
-    <string name="pref_use_system_colors_summary">Use the system palette generated from your wallpaper; turn off for FitRegimen’s stable brand colors.</string>
+    <string name="pref_use_system_colors_summary">Use the system palette generated from your wallpaper; turn off for BuildCo Tea’s stable brand colors.</string>
     <string name="system_theme">System</string>
     <string name="light_theme">Light</string>
     <string name="dark_theme">Dark</string>
@@ -737,7 +737,7 @@
     <string name="recording_gps_weak">%d sat · weak</string>
     <string name="recording_gps_searching">%d sat · searching</string>
 
-    <!-- Training programs (FitRegimen) -->
+    <!-- Training programs (BuildCo Tea) -->
     <string name="trainingPrograms">Training programs</string>
     <string name="programs">Programs</string>
     <string name="createTrainingProgram">Create program</string>

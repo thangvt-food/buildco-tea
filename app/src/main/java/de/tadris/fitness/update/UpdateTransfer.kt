@@ -38,8 +38,8 @@ internal class UpdateTransfer {
     suspend fun download(directory: File, release: UpdateRelease, progress: (Int) -> Unit,
                          validate: (File) -> Unit): File = withContext(Dispatchers.IO) {
         requireUpdate(directory.isDirectory || directory.mkdirs(), UpdateError.INVALID_DOWNLOAD)
-        val partial = File(directory, "FitRegimen-${release.versionCode}.part")
-        val target = File(directory, "FitRegimen-${release.versionCode}.apk")
+        val partial = File(directory, "BuildCoTea-${release.versionCode}.part")
+        val target = File(directory, "BuildCoTea-${release.versionCode}.apk")
         try {
             request(release.apkUrl, "application/octet-stream") { connection ->
                 requireUpdate(connection.responseCode == 200, UpdateError.NETWORK)
@@ -71,7 +71,7 @@ internal class UpdateTransfer {
                 connectTimeout = 15_000
                 readTimeout = 15_000
                 setRequestProperty("Accept", accept)
-                setRequestProperty("User-Agent", "FitRegimen-Android-Updater")
+                setRequestProperty("User-Agent", "BuildCoTea-Android-Updater")
                 setRequestProperty("Accept-Encoding", "identity")
             }
             try {

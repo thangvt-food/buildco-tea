@@ -89,7 +89,7 @@ class ShareFileActivity : FitoTrackActivity() {
     }
 }
 
-internal const val DEFAULT_SHARE_FILE_NAME = "fitregimen-export"
+internal const val DEFAULT_SHARE_FILE_NAME = "buildco-tea-export"
 
 internal fun parseSourceUri(rawUri: String?): Uri? = rawUri
     ?.trim()

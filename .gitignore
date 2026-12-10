@@ -11,6 +11,8 @@
 !.gitignore
 !.github/
 !.github/**
+!.devcontainer/
+!.devcontainer/**
 
 # idea
 *.iml

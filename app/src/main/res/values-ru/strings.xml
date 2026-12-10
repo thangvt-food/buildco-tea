@@ -17,7 +17,7 @@
   ~     You should have received a copy of the GNU General Public License
   ~     along with this program.  If not, see <http://www.gnu.org/licenses/>.
   --><resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-    <string name="app_name">FitRegimen</string>
+    <string name="app_name">BuildCo Tea</string>
     <string name="stop">Остановить</string>
     <string name="delete">Удалить</string>
     <string name="error">Ошибка</string>
@@ -92,26 +92,26 @@
     <string name="aboutTitle">О приложении</string>
     <string name="aboutVersionValue">Версия %1$s</string>
     <string name="aboutFitRegimenSummary">Локальное приложение для фитнеса и тренировок с сопровождением на основе проекта FitoTrack с открытым исходным кодом.</string>
-    <string name="aboutAppLogoDescription">Значок приложения FitRegimen</string>
+    <string name="aboutAppLogoDescription">Значок приложения BuildCo Tea</string>
     <string name="aboutPrivacyPolicySummary">Как приложение хранит, использует и передаёт данные</string>
     <string name="aboutContact">Связь с разработчиком</string>
-    <string name="aboutSendFeedbackSummary">Письмо на %1$s с темой «FitRegimen Feedback»</string>
-    <string name="aboutReportBugSummary">Письмо на %1$s с темой «FitRegimen Bug report»</string>
-    <string name="fitRegimenAuthorRole">Разработчик и сопровождающий FitRegimen</string>
+    <string name="aboutSendFeedbackSummary">Письмо на %1$s с темой «BuildCo Tea Feedback»</string>
+    <string name="aboutReportBugSummary">Письмо на %1$s с темой «BuildCo Tea Bug report»</string>
+    <string name="fitRegimenAuthorRole">Разработчик и сопровождающий BuildCo Tea</string>
     <string name="fitoTrackAuthorRole">Автор оригинального проекта FitoTrack</string>
     <string name="aboutUpstreamTitle">Происхождение FitoTrack и атрибуция</string>
     <string name="aboutUpstreamSource">Исходный код оригинального FitoTrack</string>
-    <string name="aboutUpstreamSourceSummary">Исходный проект на Codeberg, который развивается отдельно от FitRegimen</string>
+    <string name="aboutUpstreamSourceSummary">Исходный проект на Codeberg, который развивается отдельно от BuildCo Tea</string>
     <string name="aboutNoticesSummary">NOTICE проекта FitoTrack и сведения о сторонних компонентах</string>
     <string name="aboutHelpTranslatingSummary">Проект перевода оригинального FitoTrack на Weblate</string>
     <string name="aboutCannotOpenLink">Нет приложения, способного открыть эту ссылку.</string>
     <string name="aboutNoEmailApp">Почтовое приложение не найдено.</string>
 
-    <string name="privacyPolicyIntro">FitRegimen создан прежде всего как локальное приложение, способное работать без сети и без учётной записи FitRegimen. Необязательные сетевые функции описаны ниже.</string>
+    <string name="privacyPolicyIntro">BuildCo Tea создан прежде всего как локальное приложение, способное работать без сети и без учётной записи BuildCo Tea. Необязательные сетевые функции описаны ниже.</string>
     <string name="privacyPolicyLocalTitle">Данные, хранящиеся в приложении</string>
-    <string name="privacyPolicyLocalBody">Профили, параметры тела, планы и история тренировок, записанные маршруты, данные о пульсе и активности, резервные копии и медиафайлы упражнений хранятся на устройстве или в выбранном вами месте. Разработчик FitRegimen не использует сервер приложения, который автоматически получает эти данные. Если в Android включено системное резервное копирование, операционная система также может включать данные приложения в резервную копию устройства или учётной записи; ею управляет поставщик ОС, а не разработчик FitRegimen.</string>
+    <string name="privacyPolicyLocalBody">Профили, параметры тела, планы и история тренировок, записанные маршруты, данные о пульсе и активности, резервные копии и медиафайлы упражнений хранятся на устройстве или в выбранном вами месте. Разработчик BuildCo Tea не использует сервер приложения, который автоматически получает эти данные. Если в Android включено системное резервное копирование, операционная система также может включать данные приложения в резервную копию устройства или учётной записи; ею управляет поставщик ОС, а не разработчик BuildCo Tea.</string>
     <string name="privacyPolicyCollectionTitle">Сбор данных разработчиком</string>
-    <string name="privacyPolicyCollectionBody">FitRegimen не содержит рекламы или SDK аналитики. Приложение не отправляет автоматически персональные, фитнес-данные или данные о местоположении разработчику FitRegimen.</string>
+    <string name="privacyPolicyCollectionBody">BuildCo Tea не содержит рекламы или SDK аналитики. Приложение не отправляет автоматически персональные, фитнес-данные или данные о местоположении разработчику BuildCo Tea.</string>
     <string name="privacyPolicyPermissionsTitle">Разрешения</string>
     <string name="privacyPolicyPermissionsBody">Доступ к местоположению, физической активности, Bluetooth, уведомлениям, фоновым службам, блокировке сна, вибрации, сети и устаревшему хранилищу используется для таких функций, как запись тренировок, датчики, карты, воспроизведение медиа, экспорт и фоновая работа. Android управляет разрешениями времени выполнения; их можно отозвать в системных настройках.</string>
     <string name="privacyPolicyNetworkTitle">Сеть и внешние сервисы</string>
@@ -119,7 +119,7 @@
     <string name="privacyPolicySharingTitle">Передача, файлы и резервные копии</string>
     <string name="privacyPolicySharingBody">Передача или экспорт происходят, когда вы выбираете это действие или настраиваете цель экспорта. Резервные копии, созданные приложением, и медиа упражнений остаются в локальном или выбранном пользователем хранилище до отправки или экспорта. После передачи копией управляет получатель или внешний сервис.</string>
     <string name="privacyPolicyAiTitle">Промпты для ИИ</string>
-    <string name="privacyPolicyAiBody">FitRegimen не обращается к ИИ и не отправляет данные автоматически: промпт создаётся на устройстве. Если включить профили, цели, предпочтения, ограничения или выбранную программу тренировок, эти сведения могут войти в промпт. Они покидают приложение только после копирования или отправки в выбранный сервис; затем действует политика конфиденциальности этого сервиса. Промпт просит использовать персональные сведения только для расчётов и не переносить их в готовый файл, однако FitRegimen не может гарантировать поведение стороннего сервиса. Перед отправкой проверьте выбранные данные.</string>
+    <string name="privacyPolicyAiBody">BuildCo Tea не обращается к ИИ и не отправляет данные автоматически: промпт создаётся на устройстве. Если включить профили, цели, предпочтения, ограничения или выбранную программу тренировок, эти сведения могут войти в промпт. Они покидают приложение только после копирования или отправки в выбранный сервис; затем действует политика конфиденциальности этого сервиса. Промпт просит использовать персональные сведения только для расчётов и не переносить их в готовый файл, однако BuildCo Tea не может гарантировать поведение стороннего сервиса. Перед отправкой проверьте выбранные данные.</string>
     <string name="privacyPolicyControlTitle">Ваш контроль</string>
     <string name="privacyPolicyControlBody">Можно изменять или удалять записи и профили, удалять файлы из выбранного хранилища, отзывать системные разрешения или очищать данные приложения. Очистка локальных данных не удаляет копии, которые уже были экспортированы или переданы.</string>
     <string name="editWorkout">Изменить тренировку</string>
@@ -591,7 +591,7 @@
     <string name="imperial_unit_system">Имперская</string>
     <string name="system_theme">Системная</string>
     <string name="pref_use_system_colors">Цвета обоев (Material You)</string>
-    <string name="pref_use_system_colors_summary">Использовать системную палитру из обоев; отключите для стабильных фирменных цветов FitRegimen.</string>
+    <string name="pref_use_system_colors_summary">Использовать системную палитру из обоев; отключите для стабильных фирменных цветов BuildCo Tea.</string>
     <string name="purple_rain">Пурпурный дождь</string>
     <string name="pink_mist">Розовый туман</string>
     <string name="rainbow_warrior">Радужный воин</string>
@@ -737,7 +737,7 @@
     <string name="recording_gps_weak">%d спутн. · слабо</string>
     <string name="recording_gps_searching">%d спутн. · поиск</string>
 
-    <!-- Training programs (FitRegimen) -->
+    <!-- Training programs (BuildCo Tea) -->
     <string name="trainingPrograms">Программы тренировок</string>
     <string name="programs">Программы</string>
     <string name="createTrainingProgram">Создать программу</string>

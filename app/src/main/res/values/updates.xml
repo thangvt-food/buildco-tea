@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="updatesTitle">Updates</string>
-    <string name="updatesDescription">Opening this screen checks GitHub for the latest stable FitRegimen release. No workout or profile data is sent.</string>
+    <string name="updatesDescription">Opening this screen checks GitHub for the latest stable BuildCo Tea release. No workout or profile data is sent.</string>
     <string name="updatesCurrent">Installed version: %1$s</string>
     <string name="updatesDebug">In-app updates are available in the signed release app. Development builds use a separate package.</string>
     <string name="updatesChecking">Checking for updates…</string>
@@ -9,7 +9,7 @@
     <string name="updatesAvailable">Version %1$s is available</string>
     <string name="updatesLatest">You have the latest available version.</string>
     <string name="updatesSummary">Check for a new version and download its APK</string>
-    <string name="updatesPermission">Allow installation from FitRegimen in Android settings, return here, then tap Install update again.</string>
+    <string name="updatesPermission">Allow installation from BuildCo Tea in Android settings, return here, then tap Install update again.</string>
     <string name="updatesCancelling">Cancelling download…</string>
     <string name="updatesProgress">Downloaded: %1$d%%</string>
     <string name="updatesVerifying">Verifying the downloaded APK…</string>
@@ -29,5 +29,5 @@
     <string name="updatesErrorVersion">The APK version does not match the release. Installation was blocked.</string>
     <string name="updatesErrorSignature">The APK signature does not match this installation. Installation was blocked.</string>
     <string name="updatesErrorInstaller">Could not open the Android installer or installation settings. Try again.</string>
-    <string name="updatesPrivacy">Opening Updates contacts GitHub to check the latest release. Downloading an update contacts GitHub and its asset servers. They receive ordinary request information, including your IP address; no profile, nutrition, workout or backup data is sent. APK files remain in the app cache and are shared with the Android installer only when you request installation. Android controls permission to install from FitRegimen.</string>
+    <string name="updatesPrivacy">Opening Updates contacts GitHub to check the latest release. Downloading an update contacts GitHub and its asset servers. They receive ordinary request information, including your IP address; no profile, nutrition, workout or backup data is sent. APK files remain in the app cache and are shared with the Android installer only when you request installation. Android controls permission to install from BuildCo Tea.</string>
 </resources>

@@ -33,7 +33,7 @@ internal data class UpdatesState(
 )
 
 internal class UpdatesViewModel(application: Application) : AndroidViewModel(application) {
-    val supported = application.packageName == "com.fitregimen.app"
+    val supported = application.packageName == "com.buildco.tea"
     private val transfer = UpdateTransfer()
     private val installer = AndroidUpdateInstaller(application)
     private val mutable = MutableStateFlow(UpdatesState())
@@ -49,7 +49,7 @@ internal class UpdatesViewModel(application: Application) : AndroidViewModel(app
             try {
                 val release = transfer.latest()
                 val cached = withContext(Dispatchers.IO) {
-                    val file = File(installer.directory, "FitRegimen-${release.versionCode}.apk")
+                    val file = File(installer.directory, "BuildCoTea-${release.versionCode}.apk")
                     if (release.versionCode > BuildConfig.VERSION_CODE && file.exists()) {
                         runCatching {
                             verifyUpdateFile(file, release)

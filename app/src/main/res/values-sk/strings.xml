@@ -252,7 +252,7 @@
         <item quantity="few">%d satelity</item>
         <item quantity="other">%d satelity</item>
     </plurals>
-    <string name="app_name">FitoTrack</string>
+    <string name="app_name">BuildCo Tea</string>
     <string name="stop">Ukončit</string>
     <string name="backup">Záloha</string>
     <string name="timeMinuteSingular">Minúta</string>

@@ -45,7 +45,7 @@
     <string name="workoutDate">Дата</string>
     <string name="exporting">Експорування</string>
     <string name="locationData">Дані розташування</string>
-    <string name="app_name">FitoTrack</string>
+    <string name="app_name">BuildCo Tea</string>
     <string name="errorEnterValidNumber">Введіть коректне число</string>
     <string name="errorWorkoutAddFuture">Тренування не може бути в майбутньому</string>
     <string name="pref_announcements_content">Зміст оголошень</string>

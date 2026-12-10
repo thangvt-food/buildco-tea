@@ -34,7 +34,7 @@ internal fun validateNutritionPlanContainer(
     requirePrivateTimestamps: Boolean = false,
 ) {
     if (container.type != NUTRITION_PLAN_CONTAINER_TYPE) {
-        throw IOException("Not a FitRegimen nutrition-plan file")
+        throw IOException("Not a BuildCo Tea nutrition-plan file")
     }
     if (container.formatVersion != NUTRITION_PLAN_CONTAINER_FORMAT_VERSION) {
         throw IOException("Unsupported nutrition-plan formatVersion ${container.formatVersion}")

@@ -766,7 +766,7 @@ private fun NutritionAiPromptResult(
 }
 
 private fun sensitivePlainTextClip(text: String): ClipData =
-    ClipData.newPlainText("FitRegimen nutrition prompt", text).also { clip ->
+    ClipData.newPlainText("BuildCo Tea nutrition prompt", text).also { clip ->
         clip.description.extras = PersistableBundle().apply {
             val sensitiveKey = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
                 ClipDescription.EXTRA_IS_SENSITIVE

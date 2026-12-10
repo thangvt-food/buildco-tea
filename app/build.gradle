@@ -35,7 +35,7 @@ allprojects {
 android {
     namespace 'de.tadris.fitness'
     defaultConfig {
-        applicationId "com.fitregimen.app"
+        applicationId "com.buildco.tea"
         minSdkVersion 26
         compileSdk 37
         targetSdkVersion 37

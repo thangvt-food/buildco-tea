@@ -79,7 +79,7 @@ object ProgramImporter {
         }
         if (parsed.type != PROGRAM_CONTAINER_TYPE) {
             throw InvalidProgramFileException(
-                "Not a FitRegimen program file (expected type \"$PROGRAM_CONTAINER_TYPE\")"
+                "Not a BuildCo Tea program file (expected type \"$PROGRAM_CONTAINER_TYPE\")"
             )
         }
         if (parsed.formatVersion !in

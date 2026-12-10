@@ -1,4 +1,4 @@
-# FitRegimen
+# BuildCo Tea
 
 [English](README.md) · [Русский](README.ru.md) · [Deutsch](README.de.md) · [Español](README.es.md)
 
@@ -56,6 +56,16 @@ Use **JDK 21**, Android SDK **37.0**, Build Tools **36.0.0**, and the included G
 sdkmanager 'platforms;android-37.0' 'build-tools;36.0.0'
 ./gradlew testDebugUnitTest assembleDebug assembleRelease
 ```
+
+### Build in GitHub Codespaces
+
+If you cannot build locally, this repository includes a [dev container](.devcontainer/devcontainer.json) with JDK 21 and the Android SDK preconfigured:
+
+1. On GitHub, open the repository and choose **Code → Codespaces → Create codespace on master** (pick a 4-core machine).
+2. Wait for the container to finish setup, then run `./gradlew assembleDebug` in the terminal.
+3. Download the APK from `app/build/outputs/apk/debug/app-debug.apk` (right-click the file → **Download**).
+
+The build runs on the Codespaces cloud machine, so it does not use your local hardware.
 
 The installable debug APK is at `app/build/outputs/apk/debug/app-debug.apk`; the release output is unsigned until signed by the maintainer. [GitHub Actions](.github/workflows/android.yml) runs JVM tests and both APK builds on pushes and pull requests, and publishes APK artifacts and test reports. It does not run device tests. [Build and release details](doc/INSTALL.md#building-from-source).
 

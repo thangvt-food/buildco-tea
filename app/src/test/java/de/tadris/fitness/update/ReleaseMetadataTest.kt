@@ -10,8 +10,8 @@ class ReleaseMetadataTest {
       "draft":false,"prerelease":false,"tag_name":"v0.2.0",
       "body":"Release notes\n\nVersion code: 1622\n",
       "html_url":"$UPDATE_REPOSITORY/releases/tag/v0.2.0",
-      "assets":[{"name":"FitRegimen-0.2.0.apk","size":1234,
-      "browser_download_url":"$UPDATE_REPOSITORY/releases/download/v0.2.0/FitRegimen-0.2.0.apk",
+      "assets":[{"name":"BuildCoTea-0.2.0.apk","size":1234,
+      "browser_download_url":"$UPDATE_REPOSITORY/releases/download/v0.2.0/BuildCoTea-0.2.0.apk",
       "digest":"sha256:${"ab".repeat(32)}"}]
     }""") as ObjectNode
     private fun parse(node: ObjectNode) = parseUpdateRelease(node.toString().toByteArray())
@@ -42,7 +42,7 @@ class ReleaseMetadataTest {
     }
     @Test fun releaseAndAssetMustBelongToExactRepositoryAndTag() {
         rejects { it.put("html_url", "https://github.com/attacker/FitRegimen/releases/tag/v0.2.0") }
-        rejects { asset(it).put("browser_download_url", "$UPDATE_REPOSITORY/releases/download/v0.1.0/FitRegimen-0.2.0.apk") }
+        rejects { asset(it).put("browser_download_url", "$UPDATE_REPOSITORY/releases/download/v0.1.0/BuildCoTea-0.2.0.apk") }
         rejects { asset(it).put("browser_download_url", "https://example.com/app.apk") }
         rejects { asset(it).put("name", "app-debug.apk") }
         rejects { it.put("tag_name", "../../other") }
@@ -74,7 +74,7 @@ class ReleaseMetadataTest {
             "file:///tmp/app.apk", "https://github.com@evil.test/a", "not a URL")
             .forEach { assertFalse(it, isUpdateTransportUrl(it)) }
     }
-    private val installed = AppIdentity("com.fitregimen.app", 1621, setOf("release-key"))
+    private val installed = AppIdentity("com.buildco.tea", 1621, setOf("release-key"))
     @Test fun newerApkWithSamePackageAndSignersIsAccepted() {
         validateUpdateIdentity(installed, installed.copy(versionCode = 1622), 1622)
     }

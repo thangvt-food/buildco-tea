@@ -18,7 +18,7 @@
   -->
 
 <resources>
-    <string name="app_name">FitoTrack</string>
+    <string name="app_name">BuildCo Tea</string>
     <string name="exporting">Exporta</string>
     <string name="errorGpxExportFailed">Exportul GPX a eșuat.</string>
     <string name="errorImportFailed">Importul datelor a eșuat.</string>

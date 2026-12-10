@@ -444,7 +444,7 @@ fun AiPromptScreen(
                                             generatedPrompt?.textFor(captureInputs())?.let { currentText ->
                                                 clipboard.setPrimaryClip(
                                                     ClipData.newPlainText(
-                                                        "FitRegimen prompt",
+                                                        "BuildCo Tea prompt",
                                                         currentText,
                                                     )
                                                 )
@@ -471,7 +471,7 @@ fun AiPromptScreen(
                                             generatedPrompt?.textFor(captureInputs())?.let { currentText ->
                                                 clipboard.setPrimaryClip(
                                                     ClipData.newPlainText(
-                                                        "FitRegimen prompt",
+                                                        "BuildCo Tea prompt",
                                                         currentText,
                                                     )
                                                 )
@@ -706,7 +706,7 @@ internal fun buildPrompt(
             appendLine()
             appendLine("Составь программу как последовательность guided-тренировок: приложение должно вести человека через подготовку, каждый подход, отдых между подходами и переход к следующему упражнению. Выбери способ измерения и условие завершения отдельно для каждой записи упражнения.")
             appendLine()
-            appendLine("Ниже — строгий контракт и валидный структурный пример формата импорта FitRegimen v3. Замени пример персональной программой, не копируй его содержание механически:")
+            appendLine("Ниже — строгий контракт и валидный структурный пример формата импорта BuildCo Tea v3. Замени пример персональной программой, не копируй его содержание механически:")
             appendLine()
             appendLine(contractExample)
             appendLine()
@@ -741,7 +741,7 @@ internal fun buildPrompt(
             appendLine()
             appendLine("Build the program as a sequence of guided workouts: the app should lead the person through preparation, every set, between-set rest and the transition to the next exercise. Choose measurement and completion independently for every exercise entry.")
             appendLine()
-            appendLine("Below is the strict contract and a valid structural example of FitRegimen import format v3. Replace the example with the personalized plan; do not copy its content mechanically:")
+            appendLine("Below is the strict contract and a valid structural example of BuildCo Tea import format v3. Replace the example with the personalized plan; do not copy its content mechanically:")
             appendLine()
             appendLine(contractExample)
             appendLine()

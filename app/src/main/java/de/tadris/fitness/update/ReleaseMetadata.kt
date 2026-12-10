@@ -6,9 +6,9 @@ import com.fasterxml.jackson.databind.json.JsonMapper
 import java.io.IOException
 import java.net.URI
 
-internal const val UPDATE_REPOSITORY = "https://github.com/IgorNadein/FitRegimen"
+internal const val UPDATE_REPOSITORY = "https://github.com/thangvt-food/buildco-tea"
 internal const val UPDATE_RELEASES = "$UPDATE_REPOSITORY/releases/latest"
-internal const val UPDATE_API = "https://api.github.com/repos/IgorNadein/FitRegimen/releases/latest"
+internal const val UPDATE_API = "https://api.github.com/repos/thangvt-food/buildco-tea/releases/latest"
 internal const val MAX_UPDATE_BYTES = 200L * 1024 * 1024
 
 internal enum class UpdateError {
@@ -47,7 +47,7 @@ internal fun parseUpdateRelease(json: ByteArray): UpdateRelease {
         requireUpdate(code != null && code in 1..Int.MAX_VALUE.toLong(), UpdateError.INVALID_RELEASE)
         val page = root.path("html_url").asText()
         requireUpdate(page == "$UPDATE_REPOSITORY/releases/tag/$tag", UpdateError.INVALID_RELEASE)
-        val name = "FitRegimen-${tag.removePrefix("v")}.apk"
+        val name = "BuildCoTea-${tag.removePrefix("v")}.apk"
         val assets = root.path("assets")
         requireUpdate(assets.isArray, UpdateError.INVALID_RELEASE)
         val apk = assets.filter { it.path("name").asText() == name }.singleOrNull()

@@ -71,7 +71,7 @@ object NutritionPlanImporter {
         }
         if (parsed.type != NUTRITION_PLAN_CONTAINER_TYPE) {
             throw InvalidNutritionPlanFileException(
-                "Not a FitRegimen nutrition plan (expected type \"$NUTRITION_PLAN_CONTAINER_TYPE\")"
+                "Not a BuildCo Tea nutrition plan (expected type \"$NUTRITION_PLAN_CONTAINER_TYPE\")"
             )
         }
         if (parsed.formatVersion != NUTRITION_PLAN_CONTAINER_FORMAT_VERSION) {
