@@ -1,0 +1,91 @@
+package de.tadris.fitness.ui.theme
+
+import androidx.compose.ui.graphics.Color
+
+/*
+ * BuildCo Tea color system - "matcha & ink".
+ * Warm paper-cream surfaces, deep ink-green text, matcha green as the primary
+ * action color, clay/amber as the warm energy accents.
+ * All values are generated from OKLCH and verified for WCAG AA contrast
+ * (body >= 4.5:1, large text / UI >= 3:1) in light and dark.
+ */
+
+// Light
+val primaryLight = Color(0xFF37652D)
+val onPrimaryLight = Color(0xFFFDFCF8)
+val primaryContainerLight = Color(0xFFCDE7C7)
+val onPrimaryContainerLight = Color(0xFF0F3206)
+val secondaryLight = Color(0xFF905A33)
+val onSecondaryLight = Color(0xFFFDFCF8)
+val secondaryContainerLight = Color(0xFFF9DFCB)
+val onSecondaryContainerLight = Color(0xFF412714)
+val tertiaryLight = Color(0xFF976712)
+val onTertiaryLight = Color(0xFFFDFCF8)
+val tertiaryContainerLight = Color(0xFFFAE6BB)
+val onTertiaryContainerLight = Color(0xFF3F2903)
+val errorLight = Color(0xFFCC2827)
+val onErrorLight = Color(0xFFFDFCF8)
+val errorContainerLight = Color(0xFFFFDEDD)
+val onErrorContainerLight = Color(0xFF6C1517)
+val backgroundLight = Color(0xFFF9F7EF)
+val onBackgroundLight = Color(0xFF131B12)
+val surfaceLight = Color(0xFFF9F7EF)
+val onSurfaceLight = Color(0xFF131B12)
+val surfaceVariantLight = Color(0xFFE3E6DB)
+val onSurfaceVariantLight = Color(0xFF54574B)
+val outlineLight = Color(0xFF85887E)
+val outlineVariantLight = Color(0xFFCCCFC6)
+val scrimLight = Color(0xFF000000)
+val inverseSurfaceLight = Color(0xFF2B3329)
+val inverseOnSurfaceLight = Color(0xFFF0EEE7)
+val inversePrimaryLight = Color(0xFFA9D1A0)
+val surfaceDimLight = Color(0xFFE7E5DC)
+val surfaceBrightLight = Color(0xFFFDFCF6)
+val surfaceContainerLowestLight = Color(0xFFFFFFFC)
+val surfaceContainerLowLight = Color(0xFFF4F2EA)
+val surfaceContainerLight = Color(0xFFEDEBE2)
+val surfaceContainerHighLight = Color(0xFFE7E5DC)
+val surfaceContainerHighestLight = Color(0xFFE0DED5)
+
+// Dark
+val primaryDark = Color(0xFFA5D39B)
+val onPrimaryDark = Color(0xFF112E0A)
+val primaryContainerDark = Color(0xFF254E1C)
+val onPrimaryContainerDark = Color(0xFFD0EACB)
+val secondaryDark = Color(0xFFE5B28A)
+val onSecondaryDark = Color(0xFF3E2411)
+val secondaryContainerDark = Color(0xFF643D20)
+val onSecondaryContainerDark = Color(0xFFFDE2CE)
+val tertiaryDark = Color(0xFFE2BF76)
+val onTertiaryDark = Color(0xFF3C2601)
+val tertiaryContainerDark = Color(0xFF64470E)
+val onTertiaryContainerDark = Color(0xFFFBE9C6)
+val errorDark = Color(0xFFFF9D9E)
+val onErrorDark = Color(0xFF62090F)
+val errorContainerDark = Color(0xFF9B1E22)
+val onErrorContainerDark = Color(0xFFFFE1E0)
+val backgroundDark = Color(0xFF0D110C)
+val onBackgroundDark = Color(0xFFE3E6DE)
+val surfaceDark = Color(0xFF0D110C)
+val onSurfaceDark = Color(0xFFE3E6DE)
+val surfaceVariantDark = Color(0xFF2F352A)
+val onSurfaceVariantDark = Color(0xFFB5B9AB)
+val outlineDark = Color(0xFF7E8275)
+val outlineVariantDark = Color(0xFF404439)
+val scrimDark = Color(0xFF000000)
+val inverseSurfaceDark = Color(0xFFE3E6DE)
+val inverseOnSurfaceDark = Color(0xFF212920)
+val inversePrimaryDark = Color(0xFF37652D)
+val surfaceDimDark = Color(0xFF070A06)
+val surfaceBrightDark = Color(0xFF2E352C)
+val surfaceContainerLowestDark = Color(0xFF040704)
+val surfaceContainerLowDark = Color(0xFF11150F)
+val surfaceContainerDark = Color(0xFF151A14)
+val surfaceContainerHighDark = Color(0xFF1B211A)
+val surfaceContainerHighestDark = Color(0xFF232820)
+
+// Extra brand accents used by the dashboard and program cards.
+val matchaBright = Color(0xFF7FB069)
+val clay = Color(0xFFC97B4A)
+val amber = Color(0xFFE0A83E)
+val cream = Color(0xFFFFF9EA)

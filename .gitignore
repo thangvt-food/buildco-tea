@@ -1,0 +1,23 @@
+# testing
+/coverage
+
+# production
+/build
+/app/build
+/app/release
+
+# misc
+.*/
+!.gitignore
+!.github/
+!.github/**
+!.devcontainer/
+!.devcontainer/**
+
+# idea
+*.iml
+
+# gradle
+local.properties
+
+/gradle/gradle-daemon-jvm.properties
