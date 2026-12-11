@@ -22,8 +22,12 @@ it has 4 CPUs and a full build occupies it for 5-15 minutes.
 3. Get the APK from the run's artifacts rather than building it:
 
    ```bash
-   gh run download <run-id> --name "BuildCoTea-release-unsigned-<sha>"
+   gh run download <run-id> --name "BuildCoTea-debug-<full-sha>"
    ```
+
+   The **debug** artifact is the installable one. The release artifact is
+   `BuildCoTea-release-unsigned-<sha>`, and Android refuses to install an unsigned APK, so
+   it is for inspection only until a signing config exists.
 
 `.github/workflows/android.yml` is the authoritative recipe: temurin JDK 21,
 `sdkmanager 'platforms;android-37.0' 'build-tools;36.0.0'`, then
