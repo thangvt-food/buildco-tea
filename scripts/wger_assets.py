@@ -2,8 +2,9 @@
 """Sync wger exercise imagery into a FitRegimen catalog backup.
 
   ./scripts/wger_assets.py sync     --stage /tmp/wger-stage
-  ./scripts/wger_assets.py build    --stage /tmp/wger-stage --out doc/catalog
-  ./scripts/wger_assets.py validate doc/catalog/exercise-catalog.ftb
+  ./scripts/wger_assets.py build    --stage /tmp/wger-stage --out doc/catalog \
+                                      --rejects doc/catalog/image-review.json
+  ./scripts/wger_assets.py validate app/src/main/assets/exercise-catalog.ftb
 
 Asset provenance, verified rather than assumed:
   - wger exposes one Creative Commons licence per exercise image through
@@ -243,7 +244,8 @@ def cmd_build(args):
         })
 
     out.mkdir(parents=True, exist_ok=True)
-    ftb = out / "exercise-catalog.ftb"
+    ftb = pathlib.Path(args.archive)
+    ftb.parent.mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(ftb, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
         z.writestr(FILE_VERSION, str(BACKUP_VERSION))
         z.writestr(FILE_DATA, json.dumps(
@@ -424,6 +426,8 @@ def main():
     b = sub.add_parser("build", help="write exercise-catalog.ftb + attribution + muscle svgs")
     b.add_argument("--stage", default="/tmp/wger-stage")
     b.add_argument("--out", default="doc/catalog")
+    b.add_argument("--archive", default="app/src/main/assets/exercise-catalog.ftb",
+                   help="where to write the .ftb; the app seeds it from assets on first run")
     b.add_argument("--rejects", help="JSON {rejected:[{file,reason}]} from visual review")
     b.set_defaults(func=cmd_build)
 

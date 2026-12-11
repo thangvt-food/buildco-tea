@@ -38,6 +38,7 @@ import de.tadris.fitness.R
 import de.tadris.fitness.data.RecordingType
 import de.tadris.fitness.data.WorkoutType
 import de.tadris.fitness.data.WorkoutTypeManager
+import de.tadris.fitness.data.backup.ExerciseCatalogSeeder
 import de.tadris.fitness.ui.components.WorkoutTypePickerDialog
 import de.tadris.fitness.ui.map.MapManager
 import de.tadris.fitness.ui.navigation.AppNavigation
@@ -95,6 +96,9 @@ class MainActivity : FitoTrackActivity() {
         var showWorkoutTypeDialog by remember { mutableStateOf(false) }
 
         val navController = rememberNavController()
+
+        // Instance already exists by now, so the import can use the normal restore path.
+        LaunchedEffect(Unit) { ExerciseCatalogSeeder.seedAsync(this@MainActivity) }
 
         val navigateToRecord = remember<(WorkoutType, Boolean) -> Unit>(navController) {
             { workoutType, isLaunchAction ->

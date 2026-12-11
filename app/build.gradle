@@ -54,7 +54,7 @@ android {
         }
     }
     sourceSets {
-        test.resources.srcDir "$rootDir/doc/demo"
+        test.resources.srcDirs "$rootDir/doc/demo", "$projectDir/src/main/assets"
     }
     buildFeatures {
         compose true

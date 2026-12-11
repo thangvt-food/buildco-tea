@@ -5,11 +5,19 @@ diagrams. All of it comes from the [wger](https://wger.de) open dataset, whose
 API reports a Creative Commons licence per image. See [ATTRIBUTION.md](ATTRIBUTION.md)
 and the [NOTICE](../../NOTICE.md) entry.
 
-## Import into the app
+## How it reaches the app
 
-`exercise-catalog.ftb` is an ordinary full backup, so it uses the existing
-restore path - no new import code. Copy it to the phone and open
-**Settings → Backup → Restore**, or import it through the file picker.
+The archive lives at
+[`app/src/main/assets/exercise-catalog.ftb`](../../app/src/main/assets/exercise-catalog.ftb),
+so it ships inside the APK. On first launch
+[`ExerciseCatalogSeeder`](../../app/src/main/java/de/tadris/fitness/data/backup/ExerciseCatalogSeeder.kt)
+copies it to the cache and feeds it to the existing restore path with `replace = false` -
+no new import code, and nothing for the user to do. A fresh install has illustrated
+exercises before the first workout is logged.
+
+The seeder remembers the asset's SHA-256, so it imports once and then skips every launch,
+but reseeds automatically after a build that changed the catalog. There is no version
+constant to bump.
 
 Restore writes each image into app-private storage
 (`exercise_images/restored/…`) and stores the relative path on the exercise, which
@@ -21,7 +29,10 @@ The file declares backup format **v10**, so it needs the build that added
 `Exercise.muscleGroup`. Older installs reject it outright rather than importing a
 catalog whose groups would be dropped.
 
-After import, the picker shows a muscle-group chip row above the list and each
+Seeding is not the only way in: **Settings → Backup → Restore** still accepts the same
+file by hand, which is how a catalog newer than the installed build can be applied.
+
+Once seeded, the picker shows a muscle-group chip row above the list and each
 card names its group next to the metric label.
 
 ## Regenerate
@@ -30,8 +41,11 @@ card names its group next to the metric label.
 ./scripts/wger_assets.py sync  --stage /tmp/wger-stage   # download + classify
 ./scripts/wger_assets.py build --stage /tmp/wger-stage --out doc/catalog \
     --rejects doc/catalog/image-review.json              # apply the visual review
-./scripts/wger_assets.py validate doc/catalog/exercise-catalog.ftb
+./scripts/wger_assets.py validate app/src/main/assets/exercise-catalog.ftb
 ```
+
+`build` writes docs to `--out` but the archive to `app/src/main/assets/` (override with
+`--archive`), because that is the only place the app can read it from at first launch.
 
 `sync` needs network access and Pillow. It drops images the wger API flags as
 AI-generated, and buckets the rest as `line`, `photo`, `broken` or `tiny`.

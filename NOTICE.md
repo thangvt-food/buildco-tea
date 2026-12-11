@@ -206,7 +206,7 @@ for the bundled wger exercise catalog and muscle diagrams:
 
 <https://wger.de>
 
-    Exercise images and the exercise metadata in doc/catalog/exercise-catalog.ftb are
+    Exercise images and the exercise metadata in app/src/main/assets/exercise-catalog.ftb are
     contributed to the wger project and released under the Creative Commons licence
     recorded for each individual file by the wger API - CC BY-SA 4.0 for most, CC BY-SA 3.0
     for a few. doc/catalog/ATTRIBUTION.md lists exercise, licence, author and source URL
