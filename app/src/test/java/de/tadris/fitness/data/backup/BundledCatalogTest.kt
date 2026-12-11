@@ -3,6 +3,7 @@ package de.tadris.fitness.data.backup
 
 import de.tadris.fitness.data.MuscleGroup
 import de.tadris.fitness.data.backup.model.DataContainer
+import de.tadris.fitness.data.backup.model.ExerciseStepExport
 import java.util.zip.ZipInputStream
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -49,8 +50,11 @@ class BundledCatalogTest {
         // A floor, not an exact count: regenerating the catalog must not break the build,
         // but losing most of it silently must.
         assertTrue("catalog dropped to ${catalog.size} exercises", catalog.size >= MIN_EXERCISES)
-        assertEquals("every stored illustration must be referenced", storedMedia,
-            catalog.mapNotNull { it.imageArchivePath }.distinct().size)
+        assertEquals("every stored image must be referenced", storedMedia,
+            (catalog.flatMap { export ->
+                listOfNotNull(export.imageArchivePath) +
+                    export.steps.mapNotNull(ExerciseStepExport::imageArchivePath)
+            }.distinct().size))
         assertTrue("every exercise needs a muscle group the picker can label",
             catalog.all { MuscleGroup.findByValue(it.muscleGroup) != null })
     }

@@ -34,10 +34,12 @@ import de.tadris.fitness.data.backup.model.CompletionExport
 import de.tadris.fitness.data.backup.model.DataContainer
 import de.tadris.fitness.data.backup.model.ExerciseCatalogExport
 import de.tadris.fitness.data.backup.model.ExerciseExport
+import de.tadris.fitness.data.backup.model.ExerciseStepExport
 import de.tadris.fitness.data.backup.model.FitnessProfileExport
 import de.tadris.fitness.data.backup.model.ProgramContainer
 import de.tadris.fitness.data.backup.model.TrainingSessionExport
 import de.tadris.fitness.data.backup.model.toEntity
+import de.tadris.fitness.data.backup.model.stepEntities
 import java.io.File
 import java.io.IOException
 import java.io.InputStream
@@ -250,6 +252,11 @@ class BackupReader(
     private fun materializeExerciseMedia(preflight: ModernBackupPreflight): RestoredExerciseMedia {
         val referencedEntries = preflight.data.exerciseCatalog
             .mapNotNull(ExerciseCatalogExport::imageArchivePath)
+            .plus(
+                preflight.data.exerciseCatalog.flatMap { export ->
+                    export.steps.mapNotNull(ExerciseStepExport::imageArchivePath)
+                }
+            )
             .plus(
                 preflight.data.sessions.flatMap { session ->
                     session.exercises.mapNotNull { it.imageArchivePathSnapshot }
@@ -894,6 +901,12 @@ class BackupReader(
                     }
             }
             exercise.imagePath?.let { imagePathByUuid[uuid] = it }
+            if (export.steps.isNotEmpty()) {
+                // Only replace frames when the source actually has them, so importing an
+                // older catalog cannot erase step art the user added by hand.
+                dao.deleteSteps(exercise.id)
+                dao.insertSteps(export.stepEntities(exercise.id, mediaPaths))
+            }
         }
         return imagePathByUuid
     }

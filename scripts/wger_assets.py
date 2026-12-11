@@ -31,7 +31,7 @@ from PIL import Image, ImageFilter, ImageStat
 API = "https://wger.de/api/v2"
 UA = "FitRegimen-asset-sync/1.0 (development tooling)"
 REPO_RAW = "https://raw.githubusercontent.com/wger-project/wger/master/wger/core/static/images/muscles"
-BACKUP_VERSION = 10         # BackupWriter.VERSION; v10 added exerciseCatalog muscleGroup
+BACKUP_VERSION = 11         # BackupWriter.VERSION; v10 added muscleGroup, v11 added steps
 MIN_MODERN_BACKUP_VERSION = 4
 FILE_VERSION, FILE_DATA = "version.txt", "data.json"
 MEDIA_PREFIX = "exercise_media/"
@@ -125,58 +125,66 @@ def cmd_sync(args):
         if info is None:
             skipped["no-exercise"] += 1
             continue
-        picked.setdefault(img["exercise"], (img, info))
-    print(f"{len(picked)} exercises usable, skipped {dict(skipped)}", file=sys.stderr)
+        frames = picked.setdefault(img["exercise"], [])
+        if len(frames) >= args.frames:
+            skipped["over-frame-cap"] += 1
+            continue
+        frames.append(img)
+    print(f"{len(picked)} exercises usable, {sum(len(v) for v in picked.values())} images, "
+          f"skipped {dict(skipped)}", file=sys.stderr)
 
     def one(item):
-        base, (img, info) = item
+        base, imgs = item
+        info = infos[base]
         name = english_name(info)
-        dest = stage / "images" / f"{slug(name)}-{base}.webp"
-        try:
-            if dest.exists():
-                source_hash = "(cached)"
-            else:
-                thumbs = img.get("thumbnails") or {}
-                url = (thumbs.get(args.size) or thumbs.get("medium")
-                       or thumbs.get("small") or img["image"])
-                raw = get_bytes(url)
-                im = Image.open(io.BytesIO(raw))
-                im.thumbnail((args.long_edge, args.long_edge), Image.LANCZOS)
-                if im.mode not in ("RGB", "RGBA"):
-                    im = im.convert("RGBA")
-                im.save(dest, "WEBP", quality=args.webp_quality, method=6)
-                source_hash = hashlib.sha256(raw).hexdigest()[:16]
-        except Exception as exc:
-            print(f"  skip {base}: {type(exc).__name__} {exc}", file=sys.stderr)
-            return None
-        return {
-            "file": f"images/{dest.name}",
-            "wger_exercise_id": base,
-            "wger_uuid": info["uuid"],
-            "name": name,
-            "category": (info.get("category") or {}).get("name"),
-            "muscles_primary": [m["name_en"] or m["name"] for m in info.get("muscles", [])
-                                if (m.get("name_en") or m.get("name"))],
-            "muscles_secondary": [m["name_en"] or m["name"] for m in info.get("muscles_secondary", [])
-                                  if (m.get("name_en") or m.get("name"))],
-            "equipment": [e["name"] for e in info.get("equipment", [])],
-            "image_id": img["id"],
-            "source_url": img["image"],
-            "license": ALLOWED_LICENSES[img["license"]],
-            "license_author": img.get("license_author") or "",
-            "is_main": img["is_main"],
-            "source_sha256_16": source_hash,
-        }
+        rows = []
+        for img in imgs:
+            dest = stage / "images" / f"{slug(name)}-{img['id']}.webp"
+            try:
+                if dest.exists():
+                    source_hash = "(cached)"
+                else:
+                    thumbs = img.get("thumbnails") or {}
+                    url = (thumbs.get(args.size) or thumbs.get("medium")
+                           or thumbs.get("small") or img["image"])
+                    raw = get_bytes(url)
+                    im = Image.open(io.BytesIO(raw))
+                    im.thumbnail((args.long_edge, args.long_edge), Image.LANCZOS)
+                    if im.mode not in ("RGB", "RGBA"):
+                        im = im.convert("RGBA")
+                    im.save(dest, "WEBP", quality=args.webp_quality, method=6)
+                    source_hash = hashlib.sha256(raw).hexdigest()[:16]
+            except Exception as exc:
+                print(f"  skip image {img['id']}: {type(exc).__name__} {exc}", file=sys.stderr)
+                continue
+            rows.append({
+                "file": f"images/{dest.name}",
+                "wger_exercise_id": base,
+                "wger_uuid": info["uuid"],
+                "name": name,
+                "category": (info.get("category") or {}).get("name"),
+                "muscles_primary": [m["name_en"] or m["name"] for m in info.get("muscles", [])
+                                    if (m.get("name_en") or m.get("name"))],
+                "muscles_secondary": [m["name_en"] or m["name"] for m in info.get("muscles_secondary", [])
+                                      if (m.get("name_en") or m.get("name"))],
+                "equipment": [e["name"] for e in info.get("equipment", [])],
+                "image_id": img["id"],
+                "source_url": img["image"],
+                "license": ALLOWED_LICENSES[img["license"]],
+                "license_author": img.get("license_author") or "",
+                "is_main": bool(img["is_main"]),
+                "source_sha256_16": source_hash,
+            })
+        return rows
 
     rows = []
     with cf.ThreadPoolExecutor(max_workers=args.workers) as pool:
-        for n, row in enumerate(pool.map(one, picked.items()), 1):
-            if row:
-                rows.append(row)
+        for n, batch in enumerate(pool.map(one, picked.items()), 1):
+            rows.extend(batch)
             if n % 50 == 0:
                 print(f"  {n}/{len(picked)}", file=sys.stderr)
 
-    rows.sort(key=lambda r: r["name"].lower())
+    rows.sort(key=lambda r: (r["name"].lower(), not r["is_main"], r["image_id"]))
     buckets = collections.defaultdict(list)
     for r in rows:
         buckets[classify(stage / r["file"])[0]].append(r["file"])
@@ -198,17 +206,23 @@ def cmd_build(args):
 
     drop = set(quality.get("broken", [])) | set(quality.get("photo", [])) | set(quality.get("tiny", []))
     # A pixel filter cannot read a watermark, so the visual review lives in a file
-    # instead of a threshold. Entries are matched on the image name, ignoring folder
-    # and extension, so a review can cite "bird-dog-1572" or a full archive path.
+    # instead of a threshold. Entries match on wger image id when the review carries one:
+    # stage file names embed the slug and the image id, so they change whenever the
+    # naming scheme or the upload changes, while the image id does not.
     reviewed = 0
     if args.rejects:
         rejects = json.loads(pathlib.Path(args.rejects).read_text())
-        wanted = {_key(x.get("file") or x) for x in rejects.get("rejected", [])}
-        reviewed = len(wanted)
-        extra = {r["file"] for r in manifest if _key(r["file"]) in wanted}
-        unused = wanted - {_key(f) for f in extra}
+        rows = rejects.get("rejected", [])
+        wanted_ids = {x["image_id"] for x in rows if isinstance(x, dict) and x.get("image_id")}
+        wanted = {_key(x.get("file") or x) for x in rows if not (isinstance(x, dict) and x.get("image_id"))}
+        reviewed = len(wanted_ids) + len(wanted)
+        extra = {r["file"] for r in manifest
+                 if r["image_id"] in wanted_ids or _key(r["file"]) in wanted}
+        unused = (wanted_ids | wanted) - (
+            {r["image_id"] for r in manifest if r["file"] in extra}
+            | {_key(r["file"]) for r in manifest if r["file"] in extra})
         if unused:
-            print(f"WARNING: {len(unused)} reviewed names not in this stage: "
+            print(f"WARNING: {len(unused)} reviewed images not in this stage: "
                   f"{sorted(unused)[:5]}{'...' if len(unused) > 5 else ''}", file=sys.stderr)
         drop |= extra
     kept = [r for r in manifest if r["file"] not in drop]
@@ -220,11 +234,14 @@ def cmd_build(args):
           f"reviewed {reviewed})",
           file=sys.stderr)
 
-    catalog, seen = [], set()
-    for row in sorted(kept, key=lambda r: ((r["category"] or "zzz"), r["name"].lower())):
-        if row["wger_uuid"] in seen:
-            raise SystemExit(f"duplicate wger uuid {row['wger_uuid']}")
-        seen.add(row["wger_uuid"])
+    grouped = collections.OrderedDict()
+    for row in sorted(kept, key=lambda r: ((r["category"] or "zzz"), r["name"].lower(),
+                                           not r["is_main"], r["image_id"])):
+        grouped.setdefault(row["wger_uuid"], []).append(row)
+
+    catalog = []
+    for uuid, frames in grouped.items():
+        row = frames[0]
         bits = []
         if row["muscles_primary"]:
             bits.append("Primary: " + ", ".join(row["muscles_primary"]))
@@ -233,14 +250,22 @@ def cmd_build(args):
         if row["equipment"] and row["equipment"] != ["none (bodyweight exercise)"]:
             bits.append("Equipment: " + ", ".join(row["equipment"]))
         bits.append(f"wger #{row['wger_exercise_id']}")
+        # wger stores extra angles, not sequential steps, so frames carry no caption:
+        # inventing "step 2" text here would be fabricated coaching advice.
+        steps = [{
+            "position": index,
+            "caption": None,
+            "imageArchivePath": MEDIA_PREFIX + pathlib.Path(frame["file"]).name,
+        } for index, frame in enumerate(frames[1:], start=2)]
         catalog.append({
-            "uuid": row["wger_uuid"],
+            "uuid": uuid,
             "name": row["name"],
             "metricKind": "DURATION" if row["category"] in DURATION_CATEGORIES else "REPS",
             "description": " · ".join(bits),
             "hidden": False,
             "muscleGroup": row["category"],
             "imageArchivePath": MEDIA_PREFIX + pathlib.Path(row["file"]).name,
+            "steps": steps,
         })
 
     out.mkdir(parents=True, exist_ok=True)
@@ -252,10 +277,14 @@ def cmd_build(args):
             {"intervalSets": [], "workoutTypes": [], "exerciseCatalog": catalog},
             ensure_ascii=False, separators=(",", ":")))
         for entry in catalog:
-            src = stage / "images" / pathlib.Path(entry["imageArchivePath"]).name
-            if not src.exists():
-                raise SystemExit(f"missing staged image {src}")
-            z.write(src, entry["imageArchivePath"])
+            archive_paths = [entry["imageArchivePath"]] + [
+                step["imageArchivePath"] for step in entry["steps"] if step["imageArchivePath"]
+            ]
+            for archive_path in archive_paths:
+                src = stage / "images" / pathlib.Path(archive_path).name
+                if not src.exists():
+                    raise SystemExit(f"missing staged image {src}")
+                z.write(src, archive_path)
 
     write_attribution(out / "ATTRIBUTION.md", catalog, kept, taxonomy)
     fetch_muscles(out / "muscles", taxonomy["muscles"])
@@ -264,7 +293,6 @@ def cmd_build(args):
 
 
 def write_attribution(path, catalog, rows, taxonomy):
-    by_uuid = {r["wger_uuid"]: r for r in rows}
     licences = sorted({r["license"] for r in rows})
     missing_author = sum(1 for r in rows if not r["license_author"])
     lines = [
@@ -276,8 +304,9 @@ def write_attribution(path, catalog, rows, taxonomy):
         "| Exercise | wger id | Licence | Author | Source |",
         "| --- | --- | --- | --- | --- |",
     ]
-    for entry in catalog:
-        r = by_uuid[entry["uuid"]]
+    # One line per image, not per exercise: a CC BY-SA credit owed for an extra frame is
+    # still owed when that frame ships as an instruction step.
+    for r in sorted(rows, key=lambda r: (r["name"].lower(), not r["is_main"], r["image_id"])):
         name = r["name"].replace("|", "\\|")  # "Push-Ups | Decline" would split the row
         lines.append(f"| {name} | {r['wger_exercise_id']} | {r['license']} | "
                      f"{r['license_author'] or 'not recorded'} | {r['source_url']} |")
@@ -382,6 +411,18 @@ def cmd_validate(args):
                 errors.append(f"{label}: {field} is not numeric")
         if len(e.get("muscleGroup") or "") > 40:
             errors.append(f"{label}: muscle group longer than 40 characters")
+        steps = e.get("steps") or []
+        if len(steps) > 12:
+            errors.append(f"{label}: {len(steps)} steps exceeds the app limit of 12")
+        for step in steps:
+            step_path = step.get("imageArchivePath")
+            if not step_path:
+                continue
+            referenced += 1
+            if not is_safe_archive_path(step_path) or not step_path.startswith(MEDIA_PREFIX):
+                errors.append(f"{label}: unsafe step media path {step_path!r}")
+            elif step_path not in names:
+                errors.append(f"{label}: step media entry missing from zip: {step_path}")
         archive_path = e.get("imageArchivePath")
         if archive_path:
             referenced += 1
@@ -421,6 +462,8 @@ def main():
     s.add_argument("--long-edge", type=int, default=400)
     s.add_argument("--webp-quality", type=int, default=82)
     s.add_argument("--workers", type=int, default=4)
+    s.add_argument("--frames", type=int, default=3,
+                   help="max images to keep per exercise; extras become instruction steps")
     s.set_defaults(func=cmd_sync)
 
     b = sub.add_parser("build", help="write exercise-catalog.ftb + attribution + muscle svgs")

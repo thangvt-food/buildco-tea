@@ -29,7 +29,7 @@ import androidx.room.TypeConverters;
 import androidx.room.migration.Migration;
 import androidx.sqlite.db.SupportSQLiteDatabase;
 
-@Database(version = 30, entities = {
+@Database(version = 31, entities = {
         Workout.class,
         RouteSample.class,
         WorkoutPause.class,
@@ -42,6 +42,7 @@ import androidx.sqlite.db.SupportSQLiteDatabase;
         ExportTargetConfiguration.class,
         TrainingProgram.class,
         Exercise.class,
+        ExerciseStep.class,
         ProgramDay.class,
         ProgramExercise.class,
         ProgramSet.class,
@@ -1182,6 +1183,20 @@ public abstract class AppDatabase extends RoomDatabase {
                         // Loose classification like workoutTypeId: nullable, free text, so
                         // catalog rows from any source keep their own grouping.
                         db.execSQL("ALTER TABLE exercise ADD COLUMN muscleGroup TEXT");
+                    }
+                }, new Migration(30, 31) {
+                    @Override
+                    public void migrate(@NonNull SupportSQLiteDatabase db) {
+                        // Index name follows Room's convention so schema validation matches.
+                        db.execSQL("CREATE TABLE exercise_step (" +
+                                "id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL," +
+                                "exerciseId INTEGER NOT NULL," +
+                                "position INTEGER NOT NULL," +
+                                "caption TEXT," +
+                                "imagePath TEXT," +
+                                "FOREIGN KEY (exerciseId) REFERENCES exercise(id) ON DELETE CASCADE)");
+                        db.execSQL("CREATE INDEX index_exercise_step_exerciseId " +
+                                "ON exercise_step (exerciseId)");
                     }
                 })
                 .allowMainThreadQueries()

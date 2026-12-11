@@ -5,340 +5,454 @@
  "reviewed": 181,
  "rejected": [
   {
-   "file": "ankle-dorsiflexion-rocks-1804.webp",
+   "file": "ankle-dorsiflexion-rocks-617.webp",
    "name": "ankle dorsiflexion rocks",
    "muscleGroup": "Legs",
    "signal": "watermark",
    "kind": "third-party mark",
-   "reason": "\"ROJHAB\" credit/brand text in bordered box at top centre of image. Confirmed on both counts: fully photographic frame of a real man in cap and t-shirt demonstrating the stretch on a foam pad, and readable credit text \"ROJHAB\" inside a bordered box at top centre. Not line art; carries a brand signature."
+   "reason": "\"ROJHAB\" credit/brand text in bordered box at top centre of image. Confirmed on both counts: fully photographic frame of a real man in cap and t-shirt demonstrating the stretch on a foam pad, and readable credit text \"ROJHAB\" inside a bordered box at top centre. Not line art; carries a brand signature.",
+   "image_id": 617
   },
   {
-   "file": "biceps-curls-with-sz-bar-94.webp",
+   "file": "biceps-curls-with-sz-bar-379.webp",
    "name": "Biceps Curls With SZ-bar",
    "muscleGroup": "Arms",
    "signal": "watermark",
    "kind": "third-party mark",
-   "reason": "Large faint 'WEIGHTTRAINING...GUIDE' text across the centre, plus bottom credit block: 'WWW.WEIGHTTRAINING.GUIDE', Instagram handle '@WEIGHTTRAININGGUIDE', and 'WEIGHTTRAININGG' with social icons Confirmed: large faint 'WEIGHTTRAINING...GUIDE' text watermark across the centre behind the figures, plus a legible bottom credit block 'WWW.WEIGHTTRAINING.GUIDE', Instagram handle '@WEIGHTTRAININGGUIDE' and 'WEIGHTTRAININGG"
+   "reason": "Large faint 'WEIGHTTRAINING...GUIDE' text across the centre, plus bottom credit block: 'WWW.WEIGHTTRAINING.GUIDE', Instagram handle '@WEIGHTTRAININGGUIDE', and 'WEIGHTTRAININGG' with social icons Confirmed: large faint 'WEIGHTTRAINING...GUIDE' text watermark across the centre behind the figures, plus a legible bottom credit block 'WWW.WEIGHTTRAINING.GUIDE', Instagram handle '@WEIGHTTRAININGGUIDE' and 'WEIGHTTRAININGG",
+   "image_id": 379
   },
   {
-   "file": "biceps-with-trx-958.webp",
+   "file": "biceps-with-trx-429.webp",
    "name": "Biceps with TRX",
    "muscleGroup": "Arms",
    "signal": "watermark",
    "kind": "third-party mark",
-   "reason": "Grey overlay text across the lower-left, over the figure's shoes: \"WorkoutLabs.com\" (confirmed by 5x crop). Site credit baked into the line art. Confirmed at 5x crop: grey overlaid credit text 'WorkoutLabs.com' across the lower-left, running through the figure's shoes. Third-party URL watermark baked into the line art."
+   "reason": "Grey overlay text across the lower-left, over the figure's shoes: \"WorkoutLabs.com\" (confirmed by 5x crop). Site credit baked into the line art. Confirmed at 5x crop: grey overlaid credit text 'WorkoutLabs.com' across the lower-left, running through the figure's shoes. Third-party URL watermark baked into the line art.",
+   "image_id": 429
   },
   {
-   "file": "captain-s-chair-knee-raise-2674.webp",
+   "file": "captain-s-chair-knee-raise-725.webp",
    "name": "Captain's Chair Knee Raise",
    "muscleGroup": "Abs",
    "signal": "watermark",
    "kind": "third-party mark",
-   "reason": "Bottom-left corner carries a third-party brand mark: an 'X' monogram logo above the word 'moduex' in light grey. Confirmed by cropping/zooming the lower-left quadrant. Confirmed watermark: bottom-left corner shows a light-grey 'X' monogram above the readable wordmark 'modusX/moduex' (verified by 4x corner crop). Third-party brand mark."
+   "reason": "Bottom-left corner carries a third-party brand mark: an 'X' monogram logo above the word 'moduex' in light grey. Confirmed by cropping/zooming the lower-left quadrant. Confirmed watermark: bottom-left corner shows a light-grey 'X' monogram above the readable wordmark 'modusX/moduex' (verified by 4x corner crop). Third-party brand mark.",
+   "image_id": 725
   },
   {
-   "file": "captain-s-chair-oblique-knee-raise-2675.webp",
+   "file": "captain-s-chair-oblique-knee-raise-726.webp",
    "name": "Captain's Chair Oblique Knee Raise",
    "muscleGroup": "Abs",
    "signal": "watermark",
    "kind": "third-party mark",
-   "reason": "Bottom-left corner logo: stylized X mark above readable text \"MUSCULUS\" (Muscle & Strength-family brand signature). Line-art figure, but bottom-left corner shows a stylized X mark above readable text \"MUSCULUS\" — a third-party brand signature, not a muscle/exercise label. Confirmed visible."
+   "reason": "Bottom-left corner logo: stylized X mark above readable text \"MUSCULUS\" (Muscle & Strength-family brand signature). Line-art figure, but bottom-left corner shows a stylized X mark above readable text \"MUSCULUS\" — a third-party brand signature, not a muscle/exercise label. Confirmed visible.",
+   "image_id": 726
   },
   {
-   "file": "clean-and-press-1901.webp",
+   "file": "clean-and-press-650.webp",
    "name": "Clean and Press",
    "muscleGroup": "Shoulders",
    "signal": "watermark",
    "kind": "third-party mark",
-   "reason": "Equalizing the background reveals a large faint overlaid block/logo shape behind the four figures (centre of image). Text is not legible, but something is clearly overlaid. Confirmed: four-panel figure with full red/grey anatomical muscle colouring plus a dark boxed title chip 'Clean And Press' top-left - the paid exercise-catalog plate style, not the app's line art. (The alleged faint centre overlay block was not in"
+   "reason": "Equalizing the background reveals a large faint overlaid block/logo shape behind the four figures (centre of image). Text is not legible, but something is clearly overlaid. Confirmed: four-panel figure with full red/grey anatomical muscle colouring plus a dark boxed title chip 'Clean And Press' top-left - the paid exercise-catalog plate style, not the app's line art. (The alleged faint centre overlay block was not in",
+   "image_id": 650
   },
   {
-   "file": "decline-bench-leg-raise-1889.webp",
+   "file": "decline-bench-leg-raise-646.webp",
    "name": "Decline Bench Leg Raise",
    "muscleGroup": "Abs",
    "signal": "watermark",
    "kind": "third-party mark",
-   "reason": "Faint large light-blue lettered overlay in the centre behind the two figures; text unreadable but clearly a watermark shape. Low confidence: a faint light-blue lettered/rectangular overlay sits in the centre behind the two figures. The drawing itself is grey line art with orange muscle highlights, so the blue tinted shape is foreign and reads like a leftover translucent watermark; the text itself is not legible."
+   "reason": "Faint large light-blue lettered overlay in the centre behind the two figures; text unreadable but clearly a watermark shape. Low confidence: a faint light-blue lettered/rectangular overlay sits in the centre behind the two figures. The drawing itself is grey line art with orange muscle highlights, so the blue tinted shape is foreign and reads like a leftover translucent watermark; the text itself is not legible.",
+   "image_id": 646
   },
   {
-   "file": "dumbbell-bent-over-face-pull-1639.webp",
+   "file": "dumbbell-bent-over-face-pull-579.webp",
    "name": "Dumbbell Bent Over Face Pull",
    "muscleGroup": "Back",
    "signal": "watermark",
    "kind": "third-party mark",
-   "reason": "Faint pale-blue overlaid logo/shape bleed-through in the centre behind the figures; text not legible but clearly an overlaid watermark remnant Confirmed by isolating the pale-blue-tinted pixels: a distinct square logo outline with a bold block-glyph inside is overlaid in the centre behind the figures. This is a structured watermark logo remnant, not a line-art or compression artefact."
+   "reason": "Faint pale-blue overlaid logo/shape bleed-through in the centre behind the figures; text not legible but clearly an overlaid watermark remnant Confirmed by isolating the pale-blue-tinted pixels: a distinct square logo outline with a bold block-glyph inside is overlaid in the centre behind the figures. This is a structured watermark logo remnant, not a line-art or compression artefact.",
+   "image_id": 579
   },
   {
-   "file": "dumbbell-bicep-curl-to-press-1226.webp",
+   "file": "dumbbell-bicep-curl-to-press-444.webp",
    "name": "Dumbbell bicep curl to press",
    "muscleGroup": "Arms",
    "signal": "watermark",
    "kind": "third-party mark",
-   "reason": "Stock-image credit bar along the bottom: \"VectorStock\" logo at left and \"VectorStock.com/39584990\" at right, on a dark strip. Also a faint VectorStock overlay across the artwork. Confirmed: dark stock-image credit bar along the bottom with 'VectorStock' logo at left and 'VectorStock.com/39584990' at right. Unambiguous third-party watermark."
+   "reason": "Stock-image credit bar along the bottom: \"VectorStock\" logo at left and \"VectorStock.com/39584990\" at right, on a dark strip. Also a faint VectorStock overlay across the artwork. Confirmed: dark stock-image credit bar along the bottom with 'VectorStock' logo at left and 'VectorStock.com/39584990' at right. Unambiguous third-party watermark.",
+   "image_id": 444
   },
   {
-   "file": "dumbbell-hip-thrust-1642.webp",
+   "file": "dumbbell-hip-thrust-582.webp",
    "name": "Dumbbell Hip Thrust",
    "muscleGroup": "Legs",
    "signal": "watermark",
    "kind": "third-party mark",
-   "reason": "Faint pale overlaid logo/shape bleed-through in the centre between the two panels; unreadable but appears to be a watermark remnant Confirmed by blue-tint pixel isolation: same square logo frame with an internal letter-like glyph bleed-through in the centre between the panels. Identical watermark remnant family as 1639/1726; a logo mark, hence blocking."
+   "reason": "Faint pale overlaid logo/shape bleed-through in the centre between the two panels; unreadable but appears to be a watermark remnant Confirmed by blue-tint pixel isolation: same square logo frame with an internal letter-like glyph bleed-through in the centre between the panels. Identical watermark remnant family as 1639/1726; a logo mark, hence blocking.",
+   "image_id": 582
   },
   {
-   "file": "dumbbell-incline-curl-204.webp",
+   "file": "dumbbell-incline-curl-745.webp",
    "name": "Dumbbell Incline Curl",
    "muscleGroup": "Arms",
    "signal": "textbook",
    "kind": "third-party mark",
-   "reason": "Two-panel 3D anatomical render with the biceps/brachialis highlighted in red anatomical colouring on a grey muscle-stripped figure - textbook-plate style, not line art. Confirmed: two-panel 3D anatomical render with biceps/brachialis highlighted in red on a grey muscle-stripped figure - paid anatomy-catalog plate style, not line art."
+   "reason": "Two-panel 3D anatomical render with the biceps/brachialis highlighted in red anatomical colouring on a grey muscle-stripped figure - textbook-plate style, not line art. Confirmed: two-panel 3D anatomical render with biceps/brachialis highlighted in red on a grey muscle-stripped figure - paid anatomy-catalog plate style, not line art.",
+   "image_id": 745
   },
   {
-   "file": "dumbbell-rear-delt-row-1227.webp",
+   "file": "dumbbell-rear-delt-row-445.webp",
    "name": "Dumbbell rear delt row",
    "muscleGroup": "Shoulders",
    "signal": "watermark",
    "kind": "third-party mark",
-   "reason": "Large 'STRENGTHLOG' brand banner/sign readable across the top wall; the image is also a real photograph of a person in a gym, not line art Confirmed on re-examination: genuinely photographic image of a real person in a real gym, AND a large 'STRENGTHLOG' brand banner/sign with logo bars clearly readable across the top wall. Both blocking criteria met (photo + third-party brand mark)."
+   "reason": "Large 'STRENGTHLOG' brand banner/sign readable across the top wall; the image is also a real photograph of a person in a gym, not line art Confirmed on re-examination: genuinely photographic image of a real person in a real gym, AND a large 'STRENGTHLOG' brand banner/sign with logo bars clearly readable across the top wall. Both blocking criteria met (photo + third-party brand mark).",
+   "image_id": 445
   },
   {
-   "file": "dumbbell-rear-lunge-1651.webp",
+   "file": "dumbbell-rear-lunge-589.webp",
    "name": "Dumbbell Rear Lunge",
    "muscleGroup": "Legs",
    "signal": "watermark",
    "kind": "third-party mark",
-   "reason": "Line art is fine, but a faint pale-blue geometric block shape (square-within-square, logo-like) is overlaid in the centre of the canvas behind/between the two figures. It is not part of the anatomy drawing and no text is legible in it. Low confidence, as instructed. The line art itself is clean, but I can see a faint pale-blue geometric block shape (square ring with an inner stepped block) sitting in the centre of th"
+   "reason": "Line art is fine, but a faint pale-blue geometric block shape (square-within-square, logo-like) is overlaid in the centre of the canvas behind/between the two figures. It is not part of the anatomy drawing and no text is legible in it. Low confidence, as instructed. The line art itself is clean, but I can see a faint pale-blue geometric block shape (square ring with an inner stepped block) sitting in the centre of th",
+   "image_id": 589
   },
   {
-   "file": "dumbbell-side-squat-1653.webp",
+   "file": "dumbbell-side-squat-591.webp",
    "name": "Dumbbell Side Squat",
    "muscleGroup": "Legs",
    "signal": "watermark",
    "kind": "third-party mark",
-   "reason": "Faint oversized light-blue letter watermark in the centre of the four-panel strip; unreadable but overlaid. Low confidence: faint oversized light-blue letter-shaped watermark visible in the centre of the four-panel strip, between panels 2 and 3. Same blue-tinted overlay family as decline-bench-leg-raise-1889; text unreadable but clearly overlaid on the artwork."
+   "reason": "Faint oversized light-blue letter watermark in the centre of the four-panel strip; unreadable but overlaid. Low confidence: faint oversized light-blue letter-shaped watermark visible in the centre of the four-panel strip, between panels 2 and 3. Same blue-tinted overlay family as decline-bench-leg-raise-1889; text unreadable but clearly overlaid on the artwork.",
+   "image_id": 591
   },
   {
-   "file": "explosive-push-ups-2529.webp",
+   "file": "explosive-push-ups-709.webp",
    "name": "Explosive Push-Ups",
    "muscleGroup": "Chest",
    "signal": "watermark",
    "kind": "third-party mark",
-   "reason": "'FIZZUP' logo bottom-right with small tagline text under it; also overlaid title text 'EXPLOSIVE PUSH-UPS' and banner 'The Right Movement'; real photos of a person Confirmed: photographic composite of a real person, with overlaid title banner 'EXPLOSIVE PUSH-UPS', tagline banner 'The Right Movement', and a 'FIZZUP' logo with small tagline text under it in the bottom-right corner. Multiple third-party branding marks; "
+   "reason": "'FIZZUP' logo bottom-right with small tagline text under it; also overlaid title text 'EXPLOSIVE PUSH-UPS' and banner 'The Right Movement'; real photos of a person Confirmed: photographic composite of a real person, with overlaid title banner 'EXPLOSIVE PUSH-UPS', tagline banner 'The Right Movement', and a 'FIZZUP' logo with small tagline text under it in the bottom-right corner. Multiple third-party branding marks; ",
+   "image_id": 709
   },
   {
-   "file": "foam-roller-adductors-1860.webp",
+   "file": "foam-roller-adductors-628.webp",
    "name": "Foam Roller Adductors",
    "muscleGroup": "Legs",
    "signal": "brand",
    "kind": "third-party mark",
-   "reason": "Photograph of a real man on a foam roller, plus a circular brand badge bottom-right reading 'DESIMADRID RUNNER 365 DEL FIT' (logo/credit). Two independent blocking grounds. (1) A circular teal brand badge is overlaid in the bottom-right corner; enlarged crop reads 'ENTRENADOR / RUNNERS / DEL MES' - a third-party logo/credit mark baked into the picture. (2) The underlying image is a photograph of a real man on a foam "
+   "reason": "Photograph of a real man on a foam roller, plus a circular brand badge bottom-right reading 'DESIMADRID RUNNER 365 DEL FIT' (logo/credit). Two independent blocking grounds. (1) A circular teal brand badge is overlaid in the bottom-right corner; enlarged crop reads 'ENTRENADOR / RUNNERS / DEL MES' - a third-party logo/credit mark baked into the picture. (2) The underlying image is a photograph of a real man on a foam ",
+   "image_id": 628
   },
   {
-   "file": "foam-roller-gluteus-1859.webp",
+   "file": "foam-roller-gluteus-627.webp",
    "name": "Foam Roller Gluteus",
    "muscleGroup": "Legs",
    "signal": "brand",
    "kind": "third-party mark",
-   "reason": "Circular teal badge logo bottom-right reading \"EXTEND YOUR ... RUNNER ... CLUB\" - third-party brand mark overlaid on the photo. Confirmed on both counts: photograph of a real bearded man foam-rolling his ankle, and a circular teal badge logo bottom-right reading 'EXTENDYOUR RUNNER DEL MES' - a third-party brand mark baked into the image."
+   "reason": "Circular teal badge logo bottom-right reading \"EXTEND YOUR ... RUNNER ... CLUB\" - third-party brand mark overlaid on the photo. Confirmed on both counts: photograph of a real bearded man foam-rolling his ankle, and a circular teal badge logo bottom-right reading 'EXTENDYOUR RUNNER DEL MES' - a third-party brand mark baked into the image.",
+   "image_id": 627
   },
   {
-   "file": "hammerstrength-decline-chest-press-1831.webp",
+   "file": "hammerstrength-decline-chest-press-620.webp",
    "name": "Hammerstrength Decline Chest Press",
    "muscleGroup": "Chest",
    "signal": "watermark",
    "kind": "third-party mark",
-   "reason": "Faint light-blue rectangular/lettered overlay in the centre between the two anatomical figures; text not legible. Low confidence: faint light-blue rectangular/lettered overlay in the centre between the two anatomical figures. The underlying art is grey/orange line work, so the blue translucent shape is an external watermark remnant; text not legible."
+   "reason": "Faint light-blue rectangular/lettered overlay in the centre between the two anatomical figures; text not legible. Low confidence: faint light-blue rectangular/lettered overlay in the centre between the two anatomical figures. The underlying art is grey/orange line work, so the blue translucent shape is an external watermark remnant; text not legible.",
+   "image_id": 620
   },
   {
-   "file": "hip-out-and-hip-in-lateral-steps-2618.webp",
+   "file": "hip-out-and-hip-in-lateral-steps-720.webp",
    "name": "Hip-Out and Hip-In Lateral Steps",
    "muscleGroup": "Legs",
    "signal": "watermark",
    "kind": "third-party mark",
-   "reason": "Faint rounded-rectangle overlay shape in the centre of the image between the figures (visible after contrast boost). Not legible, but an overlaid mark is present. Confirmed: four-panel anatomical plate with muscle-stripped female figure, glutes/adductors coloured red. A faint pale rounded-rectangle overlay shape is also visible in the centre background between the figures. Textbook/paid-plate style."
+   "reason": "Faint rounded-rectangle overlay shape in the centre of the image between the figures (visible after contrast boost). Not legible, but an overlaid mark is present. Confirmed: four-panel anatomical plate with muscle-stripped female figure, glutes/adductors coloured red. A faint pale rounded-rectangle overlay shape is also visible in the centre background between the figures. Textbook/paid-plate style.",
+   "image_id": 720
   },
   {
-   "file": "kettlebell-one-legged-deadlift-1641.webp",
+   "file": "kettlebell-one-legged-deadlift-581.webp",
    "name": "Kettlebell One Legged Deadlift",
    "muscleGroup": "Legs",
    "signal": "watermark",
    "kind": "third-party mark",
-   "reason": "Large faint overlaid logo/box shape in the centre of the whitespace between the two figures (revealed by contrast stretch). Text unreadable but clearly an overlay. Confirmed: two-panel 3D anatomical render with hamstring/glute highlighted red on a grey muscle figure, and a large faint pale square/rounded overlay shape visible in the centre whitespace between the figures. Paid anatomy-catalog plate."
+   "reason": "Large faint overlaid logo/box shape in the centre of the whitespace between the two figures (revealed by contrast stretch). Text unreadable but clearly an overlay. Confirmed: two-panel 3D anatomical render with hamstring/glute highlighted red on a grey muscle figure, and a large faint pale square/rounded overlay shape visible in the centre whitespace between the figures. Paid anatomy-catalog plate.",
+   "image_id": 581
   },
   {
-   "file": "leg-extension-369.webp",
+   "file": "leg-extension-750.webp",
    "name": "Leg Extension",
    "muscleGroup": "Legs",
    "signal": "textbook",
    "kind": "third-party mark",
-   "reason": "Two-panel 3D anatomical render of a leg-extension machine with quadriceps coloured red on a muscle-stripped figure - textbook plate, not line art. Confirmed: two-panel 3D anatomical render of a leg-extension machine with quadriceps coloured red on a muscle-stripped figure - textbook plate style, not line art."
+   "reason": "Two-panel 3D anatomical render of a leg-extension machine with quadriceps coloured red on a muscle-stripped figure - textbook plate, not line art. Confirmed: two-panel 3D anatomical render of a leg-extension machine with quadriceps coloured red on a muscle-stripped figure - textbook plate style, not line art.",
+   "image_id": 750
   },
   {
-   "file": "low-cable-cross-over-nb-1296.webp",
+   "file": "low-cable-cross-over-nb-462.webp",
    "name": "Low-Cable Cross-Over - NB",
    "muscleGroup": "Chest",
    "signal": "watermark",
    "kind": "third-party mark",
-   "reason": "Faint grey overlaid mark/glyph at bottom-centre of the image (looks like a partial logo or letter, e.g. an \"X\" shape) that is not part of the anatomical drawing; text not clearly readable but something appears overlaid. Watermark residue confirmed at 10x zoom: a light-grey, soft-edged \"X\" glyph floats in the empty bottom-centre background at grey levels (~230-250) clearly distinct from the dark sharp ink of the anato"
+   "reason": "Faint grey overlaid mark/glyph at bottom-centre of the image (looks like a partial logo or letter, e.g. an \"X\" shape) that is not part of the anatomical drawing; text not clearly readable but something appears overlaid. Watermark residue confirmed at 10x zoom: a light-grey, soft-edged \"X\" glyph floats in the empty bottom-centre background at grey levels (~230-250) clearly distinct from the dark sharp ink of the anato",
+   "image_id": 462
   },
   {
-   "file": "lunges-984.webp",
+   "file": "lunges-364.webp",
    "name": "Lunges",
    "muscleGroup": "Legs",
    "signal": "watermark",
    "kind": "third-party mark",
-   "reason": "Top-right social-icon block reading \"FITNESSVOLT / FITNESSVOLTNETWORK / FITNESSVOLT.COM\" plus large semi-transparent \"FITNESSVOLT\" wordmark tiled across the centre. Confirmed watermark: top-right social-icon block reading \"FITNESSVOLT / FITNESSVOLTNETWORK / FITNESSVOLT.COM\" plus a large semi-transparent \"FITNESSVOLT\" wordmark tiled across the centre behind the figures. Fully readable brand/URL credit."
+   "reason": "Top-right social-icon block reading \"FITNESSVOLT / FITNESSVOLTNETWORK / FITNESSVOLT.COM\" plus large semi-transparent \"FITNESSVOLT\" wordmark tiled across the centre. Confirmed watermark: top-right social-icon block reading \"FITNESSVOLT / FITNESSVOLTNETWORK / FITNESSVOLT.COM\" plus a large semi-transparent \"FITNESSVOLT\" wordmark tiled across the centre behind the figures. Fully readable brand/URL credit.",
+   "image_id": 364
   },
   {
-   "file": "machine-side-lateral-raises-1744.webp",
+   "file": "machine-side-lateral-raises-606.webp",
    "name": "Machine Side Lateral Raises",
    "muscleGroup": "Shoulders",
    "signal": "textbook",
    "kind": "third-party mark",
-   "reason": "Two-panel 3D anatomical render, lateral/medial deltoid highlighted in red on a grey muscle figure seated at a machine - textbook plate style. Confirmed: two-panel 3D anatomical render with lateral/medial deltoid highlighted red on a grey muscle figure seated at a machine - paid anatomy-catalog plate style."
+   "reason": "Two-panel 3D anatomical render, lateral/medial deltoid highlighted in red on a grey muscle figure seated at a machine - textbook plate style. Confirmed: two-panel 3D anatomical render with lateral/medial deltoid highlighted red on a grey muscle figure seated at a machine - paid anatomy-catalog plate style.",
+   "image_id": 606
   },
   {
-   "file": "overhead-barbell-press-1893.webp",
+   "file": "overhead-barbell-press-647.webp",
    "name": "Overhead Barbell Press",
    "muscleGroup": "Shoulders",
    "signal": "watermark",
    "kind": "third-party mark",
-   "reason": "Small white four-pointed star/sparkle glyph overlaid in the bottom-right corner on the grey background; unreadable but looks like a logo/watermark mark Low confidence, but confirmed visible: a white four-pointed star/sparkle glyph is overlaid on the grey background in the bottom-right corner, detached from the anatomical drawing — consistent with a leftover logo/watermark mark (same illustration family as the WeightT"
+   "reason": "Small white four-pointed star/sparkle glyph overlaid in the bottom-right corner on the grey background; unreadable but looks like a logo/watermark mark Low confidence, but confirmed visible: a white four-pointed star/sparkle glyph is overlaid on the grey background in the bottom-right corner, detached from the anatomical drawing — consistent with a leftover logo/watermark mark (same illustration family as the WeightT",
+   "image_id": 647
   },
   {
-   "file": "overhead-triceps-extension-1519.webp",
+   "file": "overhead-triceps-extension-522.webp",
    "name": "Overhead Triceps Extension",
    "muscleGroup": "Arms",
    "signal": "brand",
    "kind": "third-party mark",
-   "reason": "Top-left logo lockup: stylised figure icon plus \"Fitness\" wordmark and \"Programer.Com\" beneath it. Third-party brand/URL baked into the image (also an anatomical triceps-coloured render). Confirmed: top-left logo lockup with stylised figure icon, 'Fitness' wordmark and 'Programer.Com' beneath it - third-party brand name and URL baked into the image (also an anatomical red-triceps render)."
+   "reason": "Top-left logo lockup: stylised figure icon plus \"Fitness\" wordmark and \"Programer.Com\" beneath it. Third-party brand/URL baked into the image (also an anatomical triceps-coloured render). Confirmed: top-left logo lockup with stylised figure icon, 'Fitness' wordmark and 'Programer.Com' beneath it - third-party brand name and URL baked into the image (also an anatomical red-triceps render).",
+   "image_id": 522
   },
   {
-   "file": "pendular-hack-1521.webp",
+   "file": "pendular-hack-523.webp",
    "name": "Pendular hack",
    "muscleGroup": "Legs",
    "signal": "brand",
    "kind": "third-party mark",
-   "reason": "Photographic image of a real man on a hack-squat machine, and the loaded plates plus the machine frame carry a readable brand name 'AKON' (repeated on the vertical frame member). Third-party product branding baked into the picture. Confirmed photographic image of a real man on a hack-squat machine, and the brand name 'AKON' is plainly legible on the loaded plate faces and repeated vertically on the machine frame. Thi"
+   "reason": "Photographic image of a real man on a hack-squat machine, and the loaded plates plus the machine frame carry a readable brand name 'AKON' (repeated on the vertical frame member). Third-party product branding baked into the picture. Confirmed photographic image of a real man on a hack-squat machine, and the brand name 'AKON' is plainly legible on the loaded plate faces and repeated vertically on the machine frame. Thi",
+   "image_id": 523
   },
   {
-   "file": "remo-maquina-agarre-estrecho-supino-1120.webp",
+   "file": "remo-maquina-agarre-estrecho-supino-377.webp",
    "name": "Remo maquina agarre estrecho supino",
    "muscleGroup": "Back",
    "signal": "watermark",
    "kind": "third-party mark",
-   "reason": "3D render with website URL text 'www.traininggm.com' overlaid in the bottom-right corner. Confirmed watermark: enlarged bottom-right crop clearly reads the website URL 'www.traininggm.com' overlaid on the image. The rest is a 3D render (not a photograph), but a third-party URL credit is an explicit blocking mark and must not ship."
+   "reason": "3D render with website URL text 'www.traininggm.com' overlaid in the bottom-right corner. Confirmed watermark: enlarged bottom-right crop clearly reads the website URL 'www.traininggm.com' overlaid on the image. The rest is a 3D render (not a photograph), but a third-party URL credit is an explicit blocking mark and must not ship.",
+   "image_id": 377
   },
   {
-   "file": "seated-cable-row-1117.webp",
+   "file": "seated-cable-row-370.webp",
    "name": "Seated Cable Row",
    "muscleGroup": "Back",
    "signal": "watermark",
    "kind": "third-party mark",
-   "reason": "Bottom of image carries credit text 'www.WeightTraining.guide' and '@weighttrainingguide' (Instagram handle) overlaid on the artwork Confirmed at 4x crop: bottom-centre credit text reads 'www.WeightTraining.guide' and 'IG: @weighttrainingguide' overlaid on the artwork. Legible third-party URL and social handle."
+   "reason": "Bottom of image carries credit text 'www.WeightTraining.guide' and '@weighttrainingguide' (Instagram handle) overlaid on the artwork Confirmed at 4x crop: bottom-centre credit text reads 'www.WeightTraining.guide' and 'IG: @weighttrainingguide' overlaid on the artwork. Legible third-party URL and social handle.",
+   "image_id": 370
   },
   {
-   "file": "seated-dumbbell-calf-raise-1620.webp",
+   "file": "seated-dumbbell-calf-raise-560.webp",
    "name": "Seated Dumbbell Calf Raise",
    "muscleGroup": "Calves",
    "signal": "textbook",
    "kind": "third-party mark",
-   "reason": "Two-panel 3D anatomical render with soleus/gastrocnemius highlighted in red on a muscle-stripped figure - paid anatomy-catalog plate style. Confirmed: bottom-left signature lockup - small word above a bold 'TRAINING' wordmark (reads as '...FITNESS TRAINING'), cut off at the frame edge - plus the two-panel red-anatomy render style. Third-party signature."
+   "reason": "Two-panel 3D anatomical render with soleus/gastrocnemius highlighted in red on a muscle-stripped figure - paid anatomy-catalog plate style. Confirmed: bottom-left signature lockup - small word above a bold 'TRAINING' wordmark (reads as '...FITNESS TRAINING'), cut off at the frame edge - plus the two-panel red-anatomy render style. Third-party signature.",
+   "image_id": 560
   },
   {
-   "file": "single-arm-plank-to-row-1022.webp",
+   "file": "single-arm-plank-to-row-273.webp",
    "name": "Single Arm Plank to Row",
    "muscleGroup": "Back",
    "signal": "watermark",
    "kind": "third-party mark",
-   "reason": "Vertical video still of a real man in a gym with a white rounded caption bar baked across the middle reading 'Single Kettlebell Workout', plus a wall logo/wordmark behind him reading '...ERFORMANCE ...AINING I...ENT' (Performance-style gym branding). Photo + overlaid credit text. Confirmed vertical video still of a real man in a real gym with a white rounded caption bar baked across the middle reading 'Single Kettleb"
+   "reason": "Vertical video still of a real man in a gym with a white rounded caption bar baked across the middle reading 'Single Kettlebell Workout', plus a wall logo/wordmark behind him reading '...ERFORMANCE ...AINING I...ENT' (Performance-style gym branding). Photo + overlaid credit text. Confirmed vertical video still of a real man in a real gym with a white rounded caption bar baked across the middle reading 'Single Kettleb",
+   "image_id": 273
   },
   {
-   "file": "single-leg-soft-landing-holds-2619.webp",
+   "file": "single-leg-soft-landing-holds-721.webp",
    "name": "Single-Leg Soft-Landing Holds",
    "muscleGroup": "Legs",
    "signal": "watermark",
    "kind": "third-party mark",
-   "reason": "A large faint light-blue rounded-square monogram (reads like 'li'/'LI' letterforms) is overlaid in the centre of the image behind the middle figure; invisible at normal contrast, obvious after contrast stretch. Looks like a residual brand/logo tile. Confirmed residual logo tile: faint-pixel isolation reveals a large light rounded-square behind the middle figure containing a bold monogram glyph (two thick vertical bar"
+   "reason": "A large faint light-blue rounded-square monogram (reads like 'li'/'LI' letterforms) is overlaid in the centre of the image behind the middle figure; invisible at normal contrast, obvious after contrast stretch. Looks like a residual brand/logo tile. Confirmed residual logo tile: faint-pixel isolation reveals a large light rounded-square behind the middle figure containing a bold monogram glyph (two thick vertical bar",
+   "image_id": 721
   },
   {
-   "file": "sitting-calf-stretch-dorsiflexion-1274.webp",
+   "file": "sitting-calf-stretch-dorsiflexion-454.webp",
    "name": "Sitting Calf Stretch (Dorsiflexion)",
    "muscleGroup": "Legs",
    "signal": "watermark",
    "kind": "third-party mark",
-   "reason": "Credit text '(c)Physiotools' in the bottom-left corner; image is a Physiotools photo-style figure of a real-looking woman stretching against a wall. Confirmed credit text: enlarged bottom-left crop clearly reads '(c)Physiotools'. This is a copyright notice plus a paid-product brand name baked into the image. The figure is also a photo-style Physiotools render of a real-looking woman, but the '(c)' brand credit alone "
+   "reason": "Credit text '(c)Physiotools' in the bottom-left corner; image is a Physiotools photo-style figure of a real-looking woman stretching against a wall. Confirmed credit text: enlarged bottom-left crop clearly reads '(c)Physiotools'. This is a copyright notice plus a paid-product brand name baked into the image. The figure is also a photo-style Physiotools render of a real-looking woman, but the '(c)' brand credit alone ",
+   "image_id": 454
   },
   {
-   "file": "smith-machine-split-squat-1593.webp",
+   "file": "smith-machine-split-squat-548.webp",
    "name": "Smith Machine Split Squat",
    "muscleGroup": "Legs",
    "signal": "textbook",
    "kind": "third-party mark",
-   "reason": "Single-panel 3D anatomical render: muscle-stripped female figure with quadriceps/adductor highlighted in red on a Smith machine - textbook plate style, not line art. Confirmed: 3D anatomical render of a muscle-stripped female figure with quadriceps/adductor coloured red on a Smith machine - same paid anatomy-catalog plate style as the other confirmed renders, not the app's line art."
+   "reason": "Single-panel 3D anatomical render: muscle-stripped female figure with quadriceps/adductor highlighted in red on a Smith machine - textbook plate style, not line art. Confirmed: 3D anatomical render of a muscle-stripped female figure with quadriceps/adductor coloured red on a Smith machine - same paid anatomy-catalog plate style as the other confirmed renders, not the app's line art.",
+   "image_id": 548
   },
   {
-   "file": "straight-arm-pulldown-cable-1726.webp",
+   "file": "straight-arm-pulldown-cable-599.webp",
    "name": "Straight-Arm Pulldown (Cable)",
    "muscleGroup": "Back",
    "signal": "watermark",
    "kind": "third-party mark",
-   "reason": "Faint pale overlaid logo/shape bleed-through in the centre behind the figures; text unreadable but appears overlaid Confirmed by blue-tint pixel isolation: a square logo outline with an internal block-glyph is overlaid in the centre behind the figures, identical watermark remnant family as 1639/1642. Structured logo mark, not an artefact of the drawing style."
+   "reason": "Faint pale overlaid logo/shape bleed-through in the centre behind the figures; text unreadable but appears overlaid Confirmed by blue-tint pixel isolation: a square logo outline with an internal block-glyph is overlaid in the centre behind the figures, identical watermark remnant family as 1639/1642. Structured logo mark, not an artefact of the drawing style.",
+   "image_id": 599
   },
   {
-   "file": "sumo-deadlift-630.webp",
+   "file": "sumo-deadlift-571.webp",
    "name": "Sumo Deadlift",
    "muscleGroup": "Legs",
    "signal": "textbook",
    "kind": "third-party mark",
-   "reason": "3D anatomical render of a muscle-stripped figure with glutes/adductors coloured red holding a barbell - paid anatomy-catalog plate style. Confirmed: 3D anatomical render of a muscle-stripped figure with glutes/adductors coloured red holding a barbell - paid anatomy-catalog plate style, not line art."
+   "reason": "3D anatomical render of a muscle-stripped figure with glutes/adductors coloured red holding a barbell - paid anatomy-catalog plate style. Confirmed: 3D anatomical render of a muscle-stripped figure with glutes/adductors coloured red holding a barbell - paid anatomy-catalog plate style, not line art.",
+   "image_id": 571
   },
   {
-   "file": "trap-press-1581.webp",
+   "file": "trap-press-546.webp",
    "name": "Trap press",
    "muscleGroup": "Shoulders",
    "signal": "textbook",
    "kind": "third-party mark",
-   "reason": "Line-art figure lifted from a printed book: bottom edge carries the caption 'Malsen Fig 5-15.' and a small 'SBL' signature/mark at bottom-left, plus a skeletal/bone overlay and a bold direction arrow - textbook plate styling. Confirmed textbook lift with credit text: bottom edge carries the printed caption 'Malsen Fig 5-15.' and a small 'SBL' signature at bottom-left, plus skeletal overlay and bold direction arrow - "
+   "reason": "Line-art figure lifted from a printed book: bottom edge carries the caption 'Malsen Fig 5-15.' and a small 'SBL' signature/mark at bottom-left, plus a skeletal/bone overlay and a bold direction arrow - textbook plate styling. Confirmed textbook lift with credit text: bottom edge carries the printed caption 'Malsen Fig 5-15.' and a small 'SBL' signature at bottom-left, plus skeletal overlay and bold direction arrow - ",
+   "image_id": 546
   },
   {
-   "file": "tricep-rope-pushdowns-1900.webp",
+   "file": "tricep-rope-pushdowns-649.webp",
    "name": "Tricep Rope Pushdowns",
    "muscleGroup": "Arms",
    "signal": "textbook",
    "kind": "third-party mark",
-   "reason": "Dense multi-panel figure titled 'TRICEP ROPE PUSHDOWN - DUAL-PHASE GUIDE' with START/FINISH panels, anatomical colouring, muscle labels each tagged '(cite: 6)' reference markers - reads like a plate lifted from a paid product rather than simple line art Confirmed: dense multi-panel figure with title banner 'TRICEP ROPE PUSHDOWN - DUAL-PHASE GUIDE', START/FINISH labelled panels, anatomical colouring, and every muscle "
+   "reason": "Dense multi-panel figure titled 'TRICEP ROPE PUSHDOWN - DUAL-PHASE GUIDE' with START/FINISH panels, anatomical colouring, muscle labels each tagged '(cite: 6)' reference markers - reads like a plate lifted from a paid product rather than simple line art Confirmed: dense multi-panel figure with title banner 'TRICEP ROPE PUSHDOWN - DUAL-PHASE GUIDE', START/FINISH labelled panels, anatomical colouring, and every muscle ",
+   "image_id": 649
   },
   {
-   "file": "triceps-stretch-left-1230.webp",
+   "file": "triceps-stretch-left-448.webp",
    "name": "Triceps stretch left",
    "muscleGroup": "Arms",
    "signal": "watermark",
    "kind": "third-party mark",
-   "reason": "Copyright credit text legible in the bottom-right corner: '© Healthline, Incorporated'. Also a coloured textbook-style anatomical plate rather than plain line art. Confirmed: legible copyright credit text in the bottom-right corner reading '© Healthline, Incorporated'. This is a third-party copyright notice baked into the image (also a coloured textbook-style Healthline plate). Flag stands."
+   "reason": "Copyright credit text legible in the bottom-right corner: '© Healthline, Incorporated'. Also a coloured textbook-style anatomical plate rather than plain line art. Confirmed: legible copyright credit text in the bottom-right corner reading '© Healthline, Incorporated'. This is a third-party copyright notice baked into the image (also a coloured textbook-style Healthline plate). Flag stands.",
+   "image_id": 448
   },
   {
-   "file": "triceps-stretch-right-1231.webp",
+   "file": "triceps-stretch-right-449.webp",
    "name": "Triceps stretch right",
    "muscleGroup": "Arms",
    "signal": "watermark",
    "kind": "third-party mark",
-   "reason": "Credit text in bottom-right corner reads \"© Healthtwise, Incorporated\" - third-party copyright notice baked into the image. Bottom-right corner credit text is fully legible on zoom: a copyright notice reading \"(c) Healthwise, Incorporated\" baked into the illustration. Third-party copyright mark; flag survives."
+   "reason": "Credit text in bottom-right corner reads \"© Healthtwise, Incorporated\" - third-party copyright notice baked into the image. Bottom-right corner credit text is fully legible on zoom: a copyright notice reading \"(c) Healthwise, Incorporated\" baked into the illustration. Third-party copyright mark; flag survives.",
+   "image_id": 449
   },
   {
-   "file": "tuck-planche-1916.webp",
+   "file": "tuck-planche-653.webp",
    "name": "Tuck planche",
    "muscleGroup": "Shoulders",
    "signal": "textbook",
    "kind": "third-party mark",
-   "reason": "3D anatomical render of a tuck planche with anterior deltoid and abdominal wall coloured red on a grey muscle figure - textbook plate style, not line art. Confirmed: 3D anatomical render of a tuck planche with anterior deltoid and abdominal wall coloured red on a grey muscle figure - paid anatomy-catalog plate style, not line art."
+   "reason": "3D anatomical render of a tuck planche with anterior deltoid and abdominal wall coloured red on a grey muscle figure - textbook plate style, not line art. Confirmed: 3D anatomical render of a tuck planche with anterior deltoid and abdominal wall coloured red on a grey muscle figure - paid anatomy-catalog plate style, not line art.",
+   "image_id": 653
   },
   {
-   "file": "unilateral-cable-row-1621.webp",
+   "file": "unilateral-cable-row-521.webp",
    "name": "Unilateral Cable row",
    "muscleGroup": "Back",
    "signal": "watermark",
    "kind": "third-party mark",
-   "reason": "'GINASIOVIRTUAL' credit text/logo overlaid in the bottom-right corner Confirmed: line-art anatomical illustration, but a clearly readable 'GINASIOVIRTUAL' credit logo is overlaid in the bottom-right corner. Third-party signature/watermark — blocking despite the artwork being line drawing."
+   "reason": "'GINASIOVIRTUAL' credit text/logo overlaid in the bottom-right corner Confirmed: line-art anatomical illustration, but a clearly readable 'GINASIOVIRTUAL' credit logo is overlaid in the bottom-right corner. Third-party signature/watermark — blocking despite the artwork being line drawing.",
+   "image_id": 521
+  },
+  {
+   "file": "reverse-lunges-336.webp",
+   "image_id": 336,
+   "name": null,
+   "muscleGroup": null,
+   "signal": "photo",
+   "kind": "photograph",
+   "reason": "[extra frame] Genuinely photographic content: a real blonde woman in a black tank top and grey leggings, shot in a studio and composited as four sequential photo frames of the lunge. Not an illustration. (Shoe marks are present but not legible as a brand.)"
+  },
+  {
+   "file": "single-arm-plank-to-row-274.webp",
+   "image_id": 274,
+   "name": null,
+   "muscleGroup": null,
+   "signal": "photo",
+   "kind": "photograph",
+   "reason": "[extra frame] Photograph/video screenshot of a real man in a real gym, with a baked-in white caption bar reading \"Single Kettlebell Workout\" and a legible wall brand behind him: \"...RFORMANCE\" with the tagline line \"...ING | FITN... | ...NT\" (Performance / Training | Fitness). Also a printed logo on his tank top. Vertical phone-aspect frame with black letterbox bars."
+  },
+  {
+   "file": "biceps-with-trx-430.webp",
+   "image_id": 430,
+   "name": null,
+   "muscleGroup": null,
+   "signal": "watermark",
+   "kind": "third-party mark",
+   "reason": "[extra frame] Grey watermark text 'WorkoutLabs.com' baked into the lower-left corner of the drawing (confirmed by zoomed crop)."
+  },
+  {
+   "file": "dumbbell-goblet-squat-329.webp",
+   "image_id": 329,
+   "name": null,
+   "muscleGroup": null,
+   "signal": "photo",
+   "kind": "photograph",
+   "reason": "[extra frame] Studio photograph of a real shirtless athlete in blue shorts performing goblet squats with a dumbbell; two-panel photo composite, not an illustration."
+  },
+  {
+   "file": "pistol-squat-433.webp",
+   "image_id": 433,
+   "name": null,
+   "muscleGroup": null,
+   "signal": "photo",
+   "kind": "photograph",
+   "reason": "[extra frame] Photograph of a real man in a blue tank top performing a pistol squat holding a plate; visible branded athletic shoes (stripe logo)."
+  },
+  {
+   "file": "biceps-with-trx-431.webp",
+   "image_id": 431,
+   "name": null,
+   "muscleGroup": null,
+   "signal": "watermark",
+   "kind": "third-party mark",
+   "reason": "[extra frame] Faint baked-in watermark text in the lower-left corner reading \"Workout...\" (WorkoutLabs-style third-party attribution mark) under the left figure's feet."
+  },
+  {
+   "file": "pistol-squat-434.webp",
+   "image_id": 434,
+   "name": null,
+   "muscleGroup": null,
+   "signal": "photo",
+   "kind": "photograph",
+   "reason": "[extra frame] Real photograph: a live male athlete in a blue tank top, black shorts and branded running shoes performing a one-leg squat holding a plate, on a seamless white studio backdrop with photographic shadows — not a drawing."
+  },
+  {
+   "file": "standing-calf-raises-439.webp",
+   "image_id": 439,
+   "name": null,
+   "muscleGroup": null,
+   "signal": "photo",
+   "kind": "photograph",
+   "reason": "[extra frame] Genuinely photographic content: a real woman with braided hair in an olive/green sports bra and leggings, standing in a lit studio against a seamless white/grey backdrop, holding real rubber hex dumbbells at her sides; two photo frames composited side by side (start and raised-heel position). Not a drawing. No readable text or logo visible, but the photographic content alone disqualifies it."
   }
  ],
  "refuted": [
@@ -385,5 +499,7 @@
   "trx-rings-chest-fly-2763.webp",
   "trx-rings-face-pull-2766.webp",
   "trx-rings-push-up-2764.webp"
- ]
+ ],
+ "key": "image_id is the stable match key; file is the current stage name",
+ "extra_frames_reviewed": 73
 }

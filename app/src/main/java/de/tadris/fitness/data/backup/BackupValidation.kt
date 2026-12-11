@@ -31,6 +31,10 @@ import java.security.MessageDigest
 import de.tadris.fitness.util.Icon
 
 internal const val EXERCISE_MEDIA_ARCHIVE_PREFIX = "exercise_media/"
+
+/** A bound on imported step art: enough for a real sequence, small enough that a hostile
+ *  archive cannot make the restore write thousands of image files per exercise. */
+internal const val MAX_EXERCISE_STEPS = 12
 internal const val RESTORED_EXERCISE_IMAGE_DIRECTORY = "exercise_images/restored"
 internal const val MIN_MODERN_BACKUP_VERSION = 4
 
@@ -166,6 +170,20 @@ internal fun validateExerciseCatalog(
                 throw IOException("Unsafe exercise media path: $path")
             }
             if (path !in manifestEntries) throw IOException("Exercise media is missing: $path")
+        }
+        if (export.steps.size > MAX_EXERCISE_STEPS) {
+            throw IOException("Exercise ${export.name} has too many instruction steps")
+        }
+        export.steps.forEach { step ->
+            if ((step.caption?.length ?: 0) > 500) {
+                throw IOException("Exercise step caption is too long")
+            }
+            step.imageArchivePath?.let { path ->
+                if (!isSafeBackupArchivePath(path) || !path.startsWith(EXERCISE_MEDIA_ARCHIVE_PREFIX)) {
+                    throw IOException("Unsafe exercise step media path: $path")
+                }
+                if (path !in manifestEntries) throw IOException("Exercise media is missing: $path")
+            }
         }
     }
 }

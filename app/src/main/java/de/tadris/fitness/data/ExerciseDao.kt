@@ -23,6 +23,7 @@ package de.tadris.fitness.data
 import androidx.room.Dao
 import androidx.room.Insert
 import androidx.room.Query
+import androidx.room.Transaction
 import androidx.room.Update
 import kotlinx.coroutines.flow.Flow
 
@@ -38,11 +39,27 @@ interface ExerciseDao {
     @Query("SELECT * FROM exercise WHERE hidden = 0 ORDER BY name COLLATE NOCASE ASC")
     fun getVisibleExercises(): List<Exercise>
 
+    @Transaction
+    @Query("SELECT * FROM exercise WHERE hidden = 0 ORDER BY name COLLATE NOCASE ASC")
+    fun getVisibleExercisesWithSteps(): Flow<List<ExerciseWithSteps>>
+
     @Query("SELECT * FROM exercise WHERE id = :id")
     fun findById(id: Long): Exercise?
 
     @Query("SELECT * FROM exercise WHERE uuid = :uuid LIMIT 1")
     fun findByUuid(uuid: String): Exercise?
+
+    @Query("SELECT * FROM exercise_step WHERE exerciseId = :exerciseId ORDER BY position ASC, id ASC")
+    fun getSteps(exerciseId: Long): List<ExerciseStep>
+
+    @Query("SELECT * FROM exercise_step WHERE exerciseId IN (:exerciseIds) ORDER BY exerciseId, position ASC")
+    fun getStepsFor(exerciseIds: List<Long>): List<ExerciseStep>
+
+    @Query("DELETE FROM exercise_step WHERE exerciseId = :exerciseId")
+    fun deleteSteps(exerciseId: Long)
+
+    @Insert
+    fun insertSteps(steps: List<ExerciseStep>)
 
     @Query("SELECT * FROM exercise WHERE name = :name COLLATE NOCASE AND metricKind = :metricKind LIMIT 1")
     fun findByNameAndKind(name: String, metricKind: String): Exercise?

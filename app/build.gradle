@@ -39,8 +39,8 @@ android {
         minSdkVersion 26
         compileSdk 37
         targetSdkVersion 37
-        versionCode providers.gradleProperty("fitregimenVersionCode").getOrElse("1622").toInteger()
-        versionName providers.gradleProperty("fitregimenVersionName").getOrElse("0.2.0")
+        versionCode providers.gradleProperty("fitregimenVersionCode").getOrElse("1623").toInteger()
+        versionName providers.gradleProperty("fitregimenVersionName").getOrElse("0.3.0")
         testInstrumentationRunner "android.support.test.runner.AndroidJUnitRunner"
     }
     buildTypes {

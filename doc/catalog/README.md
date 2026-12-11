@@ -1,7 +1,7 @@
 # Bundled exercise catalog (wger)
 
-172 exercise entries with one illustration each, plus front and back muscle
-diagrams. All of it comes from the [wger](https://wger.de) open dataset, whose
+178 exercise entries carrying 241 illustrations - 54 of them with extra instruction
+frames - plus front and back muscle diagrams. All of it comes from the [wger](https://wger.de) open dataset, whose
 API reports a Creative Commons licence per image. See [ATTRIBUTION.md](ATTRIBUTION.md)
 and the [NOTICE](../../NOTICE.md) entry.
 
@@ -88,9 +88,13 @@ with a recorded author, trusted without re-review.
 
 ## Known limits
 
-- **172 of 290 wger exercises with images survive.** wger has 402 images over 290
-  exercises; 46 are AI-generated, 44 fail the integrity or size filter, and the
-  visual review rejected 42 for third-party marks (2 flags were refuted and kept).
+- **178 of 290 wger exercises with images survive.** wger has 402 images over 290
+  exercises; 46 are AI-generated, the integrity and size filter drops 54, and the
+  visual review rejects 50 (42 main images plus 8 extra frames) for a third-party
+  mark or photographic content. Two flags were refuted and kept.
+- **Only 54 exercises have more than one frame.** wger stores alternate camera
+  angles, not a timed sequence, so 124 exercises ship a single illustration and the
+  detail sheet numbers frames rather than describing them as steps.
 - **Calves (2) and Cardio (5) are too thin to be useful.** The chip row works, but
   those groups look empty until another source is added.
 - **Mixed drawing styles in one list.** See the note above; a future pass could

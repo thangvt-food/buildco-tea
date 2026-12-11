@@ -82,6 +82,7 @@ import de.tadris.fitness.ui.nutrition.NutritionPlansScreen
 import de.tadris.fitness.ui.programs.AiPromptScreen
 import de.tadris.fitness.ui.programs.DayEditorScreen
 import de.tadris.fitness.ui.programs.EditTrainingProgramScreen
+import de.tadris.fitness.ui.programs.ExerciseLibraryScreen
 import de.tadris.fitness.ui.programs.ExercisePickerScreen
 import de.tadris.fitness.ui.programs.TrainingProgramDetailScreen
 import de.tadris.fitness.ui.programs.TrainingProgramsScreen
@@ -121,6 +122,9 @@ import java.time.LocalDate
 import java.time.ZoneId
 
 sealed interface Route {
+    @Serializable
+    data object ExerciseLibrary : Route
+
     @Serializable
     data object Dashboard : Route
 
@@ -293,12 +297,13 @@ fun AppNavigation(
 
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentDestination = backStackEntry?.destination
+    val onLibraryTab = currentDestination?.hasRoute(Route.ExerciseLibrary::class) == true
     val onDashboardTab = currentDestination?.hasRoute(Route.Dashboard::class) == true
     val onProgramsTab = currentDestination?.hasRoute(Route.TrainingPrograms::class) == true
     val onNutritionTab = currentDestination?.hasRoute(Route.NutritionPlans::class) == true
     val onStatisticsTab = currentDestination?.hasRoute(Route.Statistics::class) == true
     val onSettingsTab = currentDestination?.hasRoute(Route.Settings::class) == true
-    val showBottomBar = onDashboardTab || onProgramsTab || onNutritionTab ||
+    val showBottomBar = onLibraryTab || onDashboardTab || onProgramsTab || onNutritionTab ||
         onStatisticsTab || onSettingsTab
     var actionMenuExpanded by rememberSaveable { mutableStateOf(false) }
 
@@ -433,6 +438,21 @@ fun AppNavigation(
                 Box {
                     NavigationBar {
                         NavigationBarItem(
+                            selected = onLibraryTab,
+                            onClick = {
+                                if (!onLibraryTab) {
+                                    navigateToTopLevel(Route.ExerciseLibrary)
+                                }
+                            },
+                            icon = {
+                                Icon(
+                                    painter = painterResource(R.drawable.ic_list),
+                                    contentDescription = null,
+                                )
+                            },
+                            label = { BottomNavigationLabel(R.string.exerciseLibrary) },
+                        )
+                        NavigationBarItem(
                             selected = onDashboardTab,
                             onClick = {
                                 if (!onDashboardTab) {
@@ -516,13 +536,16 @@ fun AppNavigation(
     ) { innerPadding ->
         NavHost(
             navController = navController,
-            startDestination = Route.Dashboard,
+            startDestination = Route.ExerciseLibrary,
             enterTransition = { slideInHorizontally { it } },
             exitTransition = { slideOutHorizontally { -it } },
             popEnterTransition = { slideInHorizontally { -it } },
             popExitTransition = { slideOutHorizontally { it } },
             modifier = Modifier.padding(innerPadding),
         ) {
+            composable<Route.ExerciseLibrary> {
+                ExerciseLibraryScreen()
+            }
             composable<Route.Dashboard> {
                 DashboardScreen(
                     workoutDao = Instance.getInstance(context).db.workoutDao(),

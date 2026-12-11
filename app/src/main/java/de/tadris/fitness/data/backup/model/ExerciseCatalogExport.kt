@@ -7,7 +7,22 @@ package de.tadris.fitness.data.backup.model
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties
 import de.tadris.fitness.data.Exercise
+import de.tadris.fitness.data.ExerciseStep
 import de.tadris.fitness.data.MetricKind
+
+/**
+ * One instruction frame of a catalog exercise.
+ *
+ * Added in backup format v11. [imageArchivePath] addresses a ZIP entry the same way
+ * [ExerciseCatalogExport.imageArchivePath] does, so step art travels through the existing
+ * media materialisation instead of a second file pipeline.
+ */
+@JsonIgnoreProperties(ignoreUnknown = true)
+data class ExerciseStepExport(
+    val position: Int = 0,
+    val caption: String? = null,
+    val imageArchivePath: String? = null,
+)
 
 /**
  * Full-backup-only representation of a catalog exercise.
@@ -31,9 +46,14 @@ data class ExerciseCatalogExport(
     val imageArchivePath: String? = null,
     /** Added in backup format v10. See [de.tadris.fitness.data.MuscleGroup]. */
     val muscleGroup: String? = null,
+    /** Added in backup format v11. Ordered instruction frames, may be empty. */
+    val steps: List<ExerciseStepExport> = emptyList(),
 )
 
-fun Exercise.toCatalogBackupExport(imageArchivePath: String? = null) = ExerciseCatalogExport(
+fun Exercise.toCatalogBackupExport(
+    imageArchivePath: String? = null,
+    steps: List<ExerciseStepExport> = emptyList(),
+) = ExerciseCatalogExport(
     uuid = uuid,
     name = name,
     metricKind = metricKind.name,
@@ -46,7 +66,35 @@ fun Exercise.toCatalogBackupExport(imageArchivePath: String? = null) = ExerciseC
     secondsPerRep = secondsPerRep,
     imageArchivePath = imageArchivePath,
     muscleGroup = muscleGroup,
+    steps = steps,
 )
+
+fun ExerciseStep.toExport(imageArchivePath: String?) = ExerciseStepExport(
+    position = position,
+    caption = caption,
+    imageArchivePath = imageArchivePath,
+)
+
+/**
+ * Step rows for [exerciseId]. [localPathByArchive] maps an archive entry to the app-private
+ * path written during media materialisation, so a step never stores a ZIP path.
+ */
+fun ExerciseCatalogExport.stepEntities(
+    exerciseId: Long,
+    localPathByArchive: Map<String, String>,
+): List<ExerciseStep> = steps
+    .sortedBy { it.position }
+    .mapIndexed { index, step ->
+        ExerciseStep(
+            exerciseId = exerciseId,
+            position = if (step.position > 0) step.position else index + 1,
+            caption = step.caption?.trim()?.takeIf(String::isNotEmpty),
+            imagePath = step.imageArchivePath?.let { archivePath ->
+                localPathByArchive[archivePath]
+                    ?: error("Exercise media was not materialized: $archivePath")
+            },
+        )
+    }
 
 fun ExerciseCatalogExport.toEntity(imagePath: String? = null) = Exercise(
     uuid = uuid.trim(),

@@ -791,6 +791,9 @@
     <string name="createExercise">Create exercise</string>
     <string name="editExercise">Edit exercise</string>
     <string name="hintNoExercises">The catalog is empty. Create your first exercise.</string>
+    <string name="exerciseLibrary">Exercises</string>
+    <string name="exerciseLibrarySearchHint">Search exercises</string>
+    <string name="exerciseLibraryCount">%1$d exercises</string>
     <string name="muscleGroupTitle">Muscle group</string>
     <string name="muscleGroupNone">Not set</string>
     <string name="muscleGroupAbs">Abs</string>

@@ -59,7 +59,7 @@ class BackupValidationTest {
             validateModernBackupManifest(listOf("version.txt", "data.json"), "3")
         }
         expectThrows<BackupReader.UnsupportedVersionException> {
-            validateModernBackupManifest(listOf("version.txt", "data.json"), "11")
+            validateModernBackupManifest(listOf("version.txt", "data.json"), "12")
         }
     }
 

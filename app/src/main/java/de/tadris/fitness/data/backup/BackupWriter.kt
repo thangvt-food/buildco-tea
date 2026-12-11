@@ -27,6 +27,7 @@ import de.tadris.fitness.data.PROGRAM_OCCURRENCE_WORKOUT_UUID_PREFIX
 import de.tadris.fitness.data.backup.model.DataContainer
 import de.tadris.fitness.data.backup.model.IntervalSetContainer
 import de.tadris.fitness.data.backup.model.toCatalogBackupExport
+import de.tadris.fitness.data.backup.model.toExport
 import de.tadris.fitness.data.backup.model.toBackupExport
 import java.io.File
 import java.io.FileOutputStream
@@ -43,9 +44,9 @@ class BackupWriter(
 ) {
 
     companion object {
-        // v10 adds ExerciseCatalogExport.muscleGroup. Older files stay readable because
-        // the field is optional; readers that ignore unknown properties lose only the group.
-        internal const val VERSION = 10
+        // v11 adds ExerciseCatalogExport.steps. Older files stay readable because the
+        // field is optional; readers that ignore unknown properties lose only step art.
+        internal const val VERSION = 11
         internal const val FILE_VERSION = "version.txt"
         internal const val FILE_DATA = "data.json"
         internal const val FILE_WORKOUT = "workout_%d.json"
@@ -135,7 +136,10 @@ class BackupWriter(
         requireUniqueBackupUuids("exercise", exerciseRows.map { it.uuid })
         val exerciseCatalog = exerciseRows.mapIndexed { index, exercise ->
             val archivePath = registerMedia(exercise.imagePath, exercise.uuid, index)
-            exercise.toCatalogBackupExport(archivePath)
+            val steps = db.exerciseDao().getSteps(exercise.id).mapIndexed { stepIndex, step ->
+                step.toExport(registerMedia(step.imagePath, "${exercise.uuid}-step$stepIndex", index))
+            }
+            exercise.toCatalogBackupExport(archivePath, steps)
         }
         val sessionDao = db.trainingSessionDao()
         val workoutDao = db.workoutDao()
