@@ -1,0 +1,52 @@
+# Agent instructions
+
+## Never build or test on the local machine
+
+Do not run Gradle here — no `./gradlew`, no `assembleDebug`, no `testDebugUnitTest`, no
+`clean`. Do not install an Android SDK, JDK, or `local.properties` for local builds either.
+
+All compilation and JVM tests run in GitHub Actions. This is the user's working machine;
+it has 4 CPUs and a full build occupies it for 5-15 minutes.
+
+### How to verify a change
+
+1. Commit and push to `master`.
+2. Watch the run:
+
+   ```bash
+   gh api "repos/thangvt-food/buildco-tea/actions/runs?branch=master&per_page=1" \
+     --jq '.workflow_runs[0] | "\(.status) \(.head_sha[0:8]) \(.html_url)"'
+   gh run watch <run-id> --exit-status --log-failed
+   ```
+
+3. Get the APK from the run's artifacts rather than building it:
+
+   ```bash
+   gh run download <run-id> --name "BuildCoTea-release-unsigned-<sha>"
+   ```
+
+`.github/workflows/android.yml` is the authoritative recipe: temurin JDK 21,
+`sdkmanager 'platforms;android-37.0' 'build-tools;36.0.0'`, then
+`./gradlew --no-daemon --stacktrace testDebugUnitTest` and `assembleDebug assembleRelease`.
+
+### What may run locally
+
+Read-only inspection and the Python tooling are fine:
+
+- `python3 scripts/wger_assets.py sync|build|validate` — regenerates the exercise catalog
+- `git`, `gh`, `unzip -l`, `aapt2 dump` on an APK that CI produced
+
+### Known CI-vs-local difference
+
+`RoundingTest` asserts a `.` decimal separator. It passes on CI runners (`en_US`) and fails
+on a machine whose locale uses a comma, such as `vi`. That is a locale-dependent test, not a
+regression — do not "fix" a red CI run by changing number formatting, and do not conclude a
+change is broken because this test failed locally.
+
+## Other standing constraints
+
+- Do not copy assets out of third-party APKs. Catalog art comes from wger, with the licence
+  the API reports per image, recorded in `doc/catalog/ATTRIBUTION.md`.
+- `doc/catalog/image-review.json` is required input for `build --rejects`. A pixel filter
+  cannot read a watermark, so the visual review is data, not a threshold.
+- Do not commit or push without being asked.
