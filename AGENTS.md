@@ -11,13 +11,20 @@ it has 4 CPUs and a full build occupies it for 5-15 minutes.
 ### How to verify a change
 
 1. Commit and push to `master`.
-2. Watch the run:
+2. Watch the run. Resolve it **by commit sha**, not by "the newest run": run creation lags
+   the push by several seconds, so `per_page=1` right after a push returns the previous
+   commit's run, which is usually already `completed` - a wait loop then exits instantly and
+   reports success for a commit that never built.
 
    ```bash
-   gh api "repos/thangvt-food/buildco-tea/actions/runs?branch=master&per_page=1" \
-     --jq '.workflow_runs[0] | "\(.status) \(.head_sha[0:8]) \(.html_url)"'
-   gh run watch <run-id> --exit-status --log-failed
+   RID=$(gh api "repos/thangvt-food/buildco-tea/actions/runs?branch=master&per_page=10" \
+     --jq ".workflow_runs[] | select(.head_sha==\"$(git rev-parse HEAD)\") | .id" | head -1)
+   until [ "$(gh api repos/thangvt-food/buildco-tea/actions/runs/$RID --jq .status)" = completed ]; do sleep 30; done
+   gh api repos/thangvt-food/buildco-tea/actions/runs/$RID --jq '.conclusion'
    ```
+
+   Artifact names carry the sha (`BuildCoTea-debug-<full-sha>`), so list
+   `/actions/runs/$RID/artifacts` rather than guessing it from a short sha.
 
 3. Get the APK from the run's artifacts rather than building it:
 
