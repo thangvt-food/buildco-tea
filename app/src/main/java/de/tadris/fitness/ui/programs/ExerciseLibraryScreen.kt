@@ -3,6 +3,7 @@
  */
 package de.tadris.fitness.ui.programs
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
@@ -42,6 +43,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
@@ -157,6 +159,9 @@ fun ExerciseLibraryScreen() {
 
 @Composable
 private fun ExerciseLibraryCard(row: ExerciseWithSteps, onOpen: () -> Unit) {
+    val context = LocalContext.current
+    val imageBitmap by rememberExerciseImage(context, row.exercise.imagePath)
+
     Card(
         modifier = Modifier
             .fillMaxWidth()
@@ -173,11 +178,18 @@ private fun ExerciseLibraryCard(row: ExerciseWithSteps, onOpen: () -> Unit) {
                     .background(MaterialTheme.colorScheme.surfaceContainerHighest),
                 contentAlignment = Alignment.Center,
             ) {
-                row.exercise.imagePath?.let {
-                    ExerciseMedia(
-                        imagePath = it,
-                        modifier = Modifier.fillMaxSize(),
+                if (imageBitmap != null) {
+                    Image(
+                        bitmap = imageBitmap!!,
                         contentDescription = row.exercise.name,
+                        contentScale = ContentScale.Crop,
+                        modifier = Modifier.fillMaxSize(),
+                    )
+                } else {
+                    Text(
+                        text = row.exercise.name.take(1).uppercase(),
+                        style = MaterialTheme.typography.headlineMedium,
+                        color = MaterialTheme.colorScheme.outline,
                     )
                 }
                 if (row.steps.size > 1) {
@@ -216,6 +228,7 @@ private fun ExerciseLibraryCard(row: ExerciseWithSteps, onOpen: () -> Unit) {
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun ExerciseDetailSheet(row: ExerciseWithSteps, onDismiss: () -> Unit) {
+    val context = LocalContext.current
     val exercise = row.exercise
     val frames = row.orderedSteps.filter { it.imagePath != null || !it.caption.isNullOrBlank() }
     ModalBottomSheet(onDismissRequest = onDismiss) {
@@ -247,22 +260,11 @@ private fun ExerciseDetailSheet(row: ExerciseWithSteps, onDismiss: () -> Unit) {
                 ) {
                     frames.forEachIndexed { index, step ->
                         Column(modifier = Modifier.width(150.dp)) {
-                            Box(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .aspectRatio(1f)
-                                    .clip(MaterialTheme.shapes.medium)
-                                    .background(MaterialTheme.colorScheme.surfaceContainerHighest),
-                                contentAlignment = Alignment.Center,
-                            ) {
-                                step.imagePath?.let {
-                                    ExerciseMedia(
-                                        imagePath = it,
-                                        modifier = Modifier.fillMaxSize(),
-                                        contentDescription = step.caption ?: exercise.name,
-                                    )
-                                }
-                            }
+                            LibraryFrame(
+                                imagePath = step.imagePath,
+                                fallback = exercise.name,
+                                label = (index + 1).toString(),
+                            )
                             Text(
                                 text = step.caption ?: (index + 1).toString(),
                                 style = MaterialTheme.typography.labelMedium,
@@ -283,12 +285,17 @@ private fun ExerciseDetailSheet(row: ExerciseWithSteps, onDismiss: () -> Unit) {
                             .aspectRatio(1.4f)
                             .clip(MaterialTheme.shapes.medium)
                             .background(MaterialTheme.colorScheme.surfaceContainerHighest),
+                        contentAlignment = Alignment.Center,
                     ) {
-                        ExerciseMedia(
-                            imagePath = it,
-                            modifier = Modifier.fillMaxSize(),
-                            contentDescription = exercise.name,
-                        )
+                        val bitmap by rememberExerciseImage(context, it)
+                        if (bitmap != null) {
+                            Image(
+                                bitmap = bitmap!!,
+                                contentDescription = exercise.name,
+                                contentScale = ContentScale.Fit,
+                                modifier = Modifier.fillMaxSize(),
+                            )
+                        }
                     }
                 }
             }
@@ -308,6 +315,36 @@ private fun ExerciseDetailSheet(row: ExerciseWithSteps, onDismiss: () -> Unit) {
                     modifier = Modifier.padding(horizontal = 20.dp),
                 )
             }
+        }
+    }
+}
+
+/**
+ * One instruction frame. [rememberExerciseImage] is used instead of [ExerciseMedia]
+ * because it decodes to a Compose bitmap and shows a real fallback when the file is
+ * missing, rather than an empty AndroidView.
+ */
+@Composable
+private fun LibraryFrame(imagePath: String?, fallback: String, label: String) {
+    val context = LocalContext.current
+    val bitmap by rememberExerciseImage(context, imagePath)
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .aspectRatio(1f)
+            .clip(MaterialTheme.shapes.medium)
+            .background(MaterialTheme.colorScheme.surfaceContainerHighest),
+        contentAlignment = Alignment.Center,
+    ) {
+        if (bitmap != null) {
+            Image(
+                bitmap = bitmap!!,
+                contentDescription = fallback,
+                contentScale = ContentScale.Crop,
+                modifier = Modifier.fillMaxSize(),
+            )
+        } else {
+            Text(text = label, style = MaterialTheme.typography.titleMedium)
         }
     }
 }

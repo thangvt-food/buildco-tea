@@ -45,4 +45,17 @@
     <string name="dashboard_empty_title">Hành trình của bạn bắt đầu từ đây</string>
     <string name="dashboard_empty_message">Ghi lại buổi tập đầu tiên, thống kê tuần, chuỗi ngày và lịch sử sẽ hiện ở đây.</string>
     <string name="dashboard_empty_action">Bắt đầu ghi</string>
+    <string name="exerciseLibrary">Bài tập</string>
+    <string name="exerciseLibrarySearchHint">Tìm bài tập</string>
+    <string name="exerciseLibraryCount">%1$d bài tập</string>
+    <string name="muscleGroupTitle">Nhóm cơ</string>
+    <string name="muscleGroupNone">Chưa chọn</string>
+    <string name="muscleGroupAbs">Bụng</string>
+    <string name="muscleGroupArms">Tay</string>
+    <string name="muscleGroupBack">Lưng</string>
+    <string name="muscleGroupCalves">Bắp chân</string>
+    <string name="muscleGroupCardio">Tim mạch</string>
+    <string name="muscleGroupChest">Ngực</string>
+    <string name="muscleGroupLegs">Chân</string>
+    <string name="muscleGroupShoulders">Vai</string>
 </resources>
