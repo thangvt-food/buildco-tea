@@ -69,6 +69,15 @@ The build runs on the Codespaces cloud machine, so it does not use your local ha
 
 The installable debug APK is at `app/build/outputs/apk/debug/app-debug.apk`; the release output is unsigned until signed by the maintainer. [GitHub Actions](.github/workflows/android.yml) runs JVM tests and both APK builds on pushes and pull requests, and publishes APK artifacts and test reports. It does not run device tests. [Build and release details](doc/INSTALL.md#building-from-source).
 
+## Website (`web/`)
+
+Besides this Android app, the repository carries the BuildCo Tea storefront: a single-page React 19 + Vite 8 + TypeScript site deployed to Cloudflare Workers. It lives in [`web/`](web) and has its own install/build/deploy commands — see [`web/README.md`](web/README.md). The Android Gradle build and CI are unaffected.
+
+```bash
+cd web && pnpm install && pnpm dev     # http://localhost:5173
+cd web && pnpm build                   # typecheck + dist/
+```
+
 ## Upstream and license
 
 **GPS/indoor activity recording, route maps, sensor integrations, GPX exchange and the original statistics engine come from FitoTrack.** These are upstream contributions, not claimed as new work by this fork. The new program/session and nutrition workflows extend that foundation.

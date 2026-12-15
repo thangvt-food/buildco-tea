@@ -1,0 +1,77 @@
+:root {
+  /* ── Colour ──────────────────────────────────────────────────────────────
+     Commercial storefront palette: white ground, brand green, lime accent.  */
+  --paper: #ffffff;
+  --paper-raised: #ffffff;
+  --paper-deep: #f4f6f1;
+  --paper-tint: #eef4e8;
+  --ink: #14211a;
+  --ink-soft: #3d4a43;
+  --ink-mute: #647169;
+  --leaf: #1f5b3a;
+  --leaf-deep: #163f28;
+  --leaf-bright: #2f7a4c;
+  --lime: #c8f05a;
+  --lime-deep: #b2e13f;
+  --sea: #2f6f6b;
+  --sea-soft: #dcebe8;
+  --melon: #f6ddd6;
+  --melon-deep: #e2705f;
+  --kraft: #ece5d4;
+  --danger: #b23a2a;
+  --line: #e6ebe5;
+  --line-strong: #d3dbd2;
+  --line-invert: color-mix(in oklab, var(--paper) 18%, transparent);
+
+  /* ── Type ─────────────────────────────────────────────────────────────── */
+  --font-display: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+  --font-body: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+  --font-mono: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+
+  --fs-h1: clamp(2.35rem, 3.9vw, 3.5rem);
+  --fs-h2: clamp(1.85rem, 3vw, 2.55rem);
+  --fs-h3: clamp(1.2rem, 1.7vw, 1.45rem);
+  --fs-h4: clamp(1.02rem, 1.25vw, 1.15rem);
+  --fs-lead: clamp(1.02rem, 1.3vw, 1.15rem);
+  --fs-body: 1rem;
+  --fs-sm: 0.9rem;
+  --fs-xs: 0.8rem;
+  --fs-2xs: 0.7rem;
+
+  --lh-head: 1.08;
+  --lh-body: 1.62;
+
+  /* ── Space & layout ───────────────────────────────────────────────────── */
+  --sp-1: 0.25rem;
+  --sp-2: 0.5rem;
+  --sp-3: 0.75rem;
+  --sp-4: 1rem;
+  --sp-5: 1.5rem;
+  --sp-6: 2rem;
+  --sp-7: 3rem;
+  --sp-8: 4rem;
+  --sp-9: 6rem;
+  --sp-10: 8rem;
+  --container: 1200px;
+  --gutter: clamp(1.1rem, 4vw, 2.5rem);
+  --section-y: clamp(3.5rem, 7vw, 6.5rem);
+  --header-h: 68px;
+  --announce-h: 36px;
+
+  /* ── Shape & depth ────────────────────────────────────────────────────── */
+  --r-xs: 6px;
+  --r-sm: 10px;
+  --r-md: 16px;
+  --r-lg: 24px;
+  --r-pill: 999px;
+  --shadow-sm: 0 1px 2px color-mix(in oklab, var(--ink) 8%, transparent);
+  --shadow-md: 0 14px 34px -20px color-mix(in oklab, var(--ink) 40%, transparent);
+  --shadow-lg: 0 30px 70px -32px color-mix(in oklab, var(--ink) 45%, transparent);
+
+  /* ── Motion ───────────────────────────────────────────────────────────── */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 160ms;
+  --dur: 260ms;
+  --dur-slow: 560ms;
+}
